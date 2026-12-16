@@ -1,0 +1,103 @@
+/* Cầu nối giữa app và điện thoại Android (Capacitor).
+   - Lưu / gửi file (Excel, sao lưu, lịch) qua bảng Chia sẻ của điện thoại.
+   - Thông báo nhắc giao hàng lúc 6h, 7h sáng và 8h tối, kể cả khi đang dùng app khác. */
+(function () {
+  var C = window.Capacitor;
+  if (!C || typeof C.isNativePlatform !== 'function' || !C.isNativePlatform()) return;
+  var P = C.Plugins || {}, LN = P.LocalNotifications, FS = P.Filesystem, SH = P.Share;
+
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var ymd = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  var lab = function (s) { var d = new Date(s + 'T00:00'); return WD[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1); };
+  var byWhen = function (a, b) { return a.ngay.localeCompare(b.ngay) || (a.gio || '99').localeCompare(b.gio || '99'); };
+
+  // ----- lưu file -----
+  function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+  var dl = {
+    save: async function (o) {
+      if (!FS || !SH) { var e = new Error('no plugin'); e.code = 'host_unavailable'; throw e; }
+      var name = String(o.filename || 'file').replace(/[^\w.\-]+/g, '_'), data = o.data, opts = { path: name, directory: 'CACHE' };
+      if (typeof data === 'string') { opts.data = data; opts.encoding = 'utf8'; }
+      else { var u8 = data instanceof Uint8Array ? data : data instanceof ArrayBuffer ? new Uint8Array(data) : new Uint8Array(data.buffer || data); opts.data = b64(u8); }
+      var r = await FS.writeFile(opts);
+      try { await SH.share({ title: o.filename, files: [r.uri], dialogTitle: 'Lưu hoặc gửi file' }); }
+      catch (er) { if (/cancel/i.test(String(er && er.message))) return { status: 'declined' }; throw er; }
+      return { status: 'saved' };
+    }
+  };
+
+  // ----- thông báo nhắc giao -----
+  var lich = [], tmr = 0, perm = null, CH = 'giao-hang';
+  async function ensurePerm() {
+    if (perm !== null) return perm;
+    try {
+      var p = await LN.checkPermissions();
+      if (p.display !== 'granted') p = await LN.requestPermissions();
+      perm = p.display === 'granted';
+      if (perm) {
+        try { await LN.createChannel({ id: CH, name: 'Nhắc giao hàng', description: 'Nhắc đơn cần giao lúc 6h, 7h và 8h tối', importance: 5, visibility: 1, vibration: true }); } catch (e) {}
+        try {
+          if (!localStorage.getItem('caphe-exact-asked') && LN.checkExactNotificationSetting) {
+            var x = await LN.checkExactNotificationSetting();
+            if (x && x.exact_alarm && x.exact_alarm !== 'granted') {
+              localStorage.setItem('caphe-exact-asked', '1');
+              if (confirm('Để thông báo nhắc giao đến đúng 6h, 7h và 8h tối, hãy bật quyền "Báo thức và lời nhắc" cho app. Mở cài đặt ngay?')) await LN.changeExactNotificationSetting();
+            }
+          }
+        } catch (e) {}
+      }
+    } catch (e) { perm = false; }
+    return perm;
+  }
+  var line = function (x, od) { return (od ? (x.gio ? x.gio + ' · ' : '') : (x.gio || 'Trong ngày') + ' · ') + x.ten + (x.noidung ? ' – ' + x.noidung : ''); };
+  function build() {
+    var out = [], now = Date.now(), open = lich.filter(function (x) { return x && !x.xong && /^\d{4}-\d{2}-\d{2}$/.test(x.ngay); });
+    for (var i = 0; i < 8; i++) {
+      var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
+      var d1 = new Date(d); d1.setDate(d1.getDate() + 1);
+      var D = ymd(d), D1 = ymd(d1);
+      var due = open.filter(function (x) { return x.ngay <= D; }).sort(byWhen);
+      var tod = due.filter(function (x) { return x.ngay === D; }), od = due.length - tod.length;
+      var tom = open.filter(function (x) { return x.ngay === D1; }).sort(byWhen);
+      [6, 7, 20].forEach(function (h, k) {
+        var at = new Date(d); at.setHours(h, 0, 0, 0);
+        if (at.getTime() <= now + 30000) return;
+        var title, lines;
+        if (h === 20) {
+          if (!due.length && !tom.length) return;
+          title = '🌙 Kiểm tra 8h tối: ' + (due.length ? 'còn ' + due.length + ' đơn chưa giao' : 'hôm nay đã giao hết') + (tom.length ? ' · mai ' + tom.length + ' đơn' : '');
+          lines = (due.length ? due.map(function (x) { return '• ' + (x.ngay < D ? 'Quá hạn ' + lab(x.ngay) + ' · ' + line(x, 1) : line(x)); }) : ['✅ Hôm nay đã giao hết.'])
+            .concat(tom.length ? ['Ngày mai (' + lab(D1) + '):'].concat(tom.map(function (x) { return '• ' + line(x); })) : ['Ngày mai chưa có lịch giao.']);
+        } else {
+          if (!due.length) return;
+          title = h === 7 ? '🔔 Nhắc lại 7h: còn ' + due.length + ' đơn chưa giao'
+            : tod.length ? '☕ Hôm nay cần giao ' + tod.length + ' đơn' + (od ? ' + ' + od + ' quá hạn' : '')
+            : '⚠️ Còn ' + od + ' đơn quá hạn chưa giao';
+          lines = due.map(function (x) { return '• ' + (x.ngay < D ? 'Quá hạn ' + lab(x.ngay) + ' · ' + line(x, 1) : line(x)); });
+        }
+        out.push({ id: 1000 + i * 10 + k, title: title, body: lines.slice(0, 2).join('\n') + (lines.length > 2 ? '\n…' : ''), largeBody: lines.join('\n'),
+          channelId: CH, schedule: { at: at, allowWhileIdle: true }, extra: { go: 'lich-giao' } });
+      });
+    }
+    return out;
+  }
+  async function apply() {
+    if (!LN || !(await ensurePerm())) return;
+    try {
+      var p = await LN.getPending();
+      var ids = (p.notifications || []).map(function (n) { return { id: Number(n.id) }; }).filter(function (n) { return n.id >= 1000 && n.id < 2000; });
+      if (ids.length) await LN.cancel({ notifications: ids });
+    } catch (e) {}
+    var list = build();
+    if (list.length) await LN.schedule({ notifications: list });
+  }
+  if (LN) {
+    try { LN.addListener('localNotificationActionPerformed', function () { location.hash = 'lich-giao'; }); } catch (e) {}
+  }
+
+  window.NATIVE = {
+    dl: dl,
+    plan: function (l) { lich = (l || []).slice(); clearTimeout(tmr); tmr = setTimeout(function () { apply().catch(function () {}); }, 1500); }
+  };
+})();

@@ -1,0 +1,15 @@
+{
+  "appId": "vn.sobancaphe.app",
+  "appName": "Sổ bán cà phê",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#2a1810"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#E0A043",
+      "smallIcon": "ic_stat_cafe"
+    }
+  }
+}

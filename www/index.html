@@ -466,6 +466,16 @@ details.cbd summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
 @media(max-width:700px){.csg .kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.csg .kpi>div:first-child{grid-column:1/-1}}
 
 .aum{margin-top:8px;font-weight:600;color:var(--crema);min-height:36px}
+/* bảng giá: chọn nhóm */
+.pgc{margin:0}.pgs{display:none}@media(max-width:600px){.pgs{display:inline}}.pgc button b{font-weight:700;opacity:.65;margin-left:2px}.pgc button[aria-pressed=true] b{opacity:.8}
+.pcards>.card[hidden]{display:none}
+@media(max-width:600px){
+  .pgc{position:sticky;top:0;z-index:4;margin:-4px -16px 0;padding:8px 16px;background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .pgc button{min-height:40px;font-size:14px;padding:0 6px}.pgl{display:none}
+  .pt tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:12px 0}
+  .pt td:not(:first-child):not(.ra){padding:6px 8px!important;font-size:13px}
+  .pt .tdt{display:block;margin-left:0;font-size:11px;font-weight:500;color:var(--mute)}
+}
 /* tổng kết năm */
 @media(min-width:901px){.yrb .acts .cr{flex:0 0 auto;min-width:260px}}
 .yrw{padding:18px max(5vw,16px) 4px}
@@ -619,7 +629,8 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
 
 <section class="pane band" id="p-bang-gia" hidden><div class="wrap pcards">
   <div class="ph sp"><h2>Bảng giá</h2><div class="seg"><a href="#tong-quan">Tổng quan</a><a href="#bang-gia">Bảng giá</a></div></div>
-  <div class="card">
+  <div class="chips pgc" id="pgc" role="group" aria-label="Chọn bảng giá"><button type="button" data-pg="" aria-pressed="true">Tất cả</button><button type="button" data-pg="tui" aria-pressed="false"><span class="pgl">Cà phê túi</span><span class="pgs">Túi</span> <b id="pgnT"></b></button><button type="button" data-pg="cc" aria-pressed="false">Cacao <b id="pgnC"></b></button><button type="button" data-pg="chai" aria-pressed="false"><span class="pgl">Cà phê chai</span><span class="pgs">Chai</span> <b id="pgnH"></b></button></div>
+  <div class="card" data-pgk="tui">
     <div class="qh"><h2>Cà phê túi (bán theo kg)</h2><button type="button" class="qm ql" aria-expanded="false" aria-controls="wTui" aria-label="Giải thích">?</button></div>
     <div class="why whyl" id="wTui" hidden>Giá bán = giá nhập + phần trăm ở dưới, làm tròn lên nghìn đồng. Loại nào có giá bán tự đặt thì giữ nguyên giá đó. Bấm “Sửa” ở từng loại để đổi giá.</div>
     <form class="pctf" id="pctF"><label class="pcl" for="pctIn">Giá bán = giá nhập + bao nhiêu %</label><span class="pcr"><input id="pctIn" type="number" inputmode="decimal" min="0" step="1" aria-label="Phần trăm chênh">%</span><button class="sm">Áp dụng</button></form>
@@ -634,7 +645,7 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
       <p class="prev" id="atV"></p><p class="err" id="atE"></p>
     </form>
   </div>
-  <div class="card">
+  <div class="card" data-pgk="cc">
     <div class="qh"><h2>Cacao bột (bán theo kg)</h2><button type="button" class="qm ql" aria-expanded="false" aria-controls="wCc" aria-label="Giải thích">?</button></div>
     <div class="why whyl" id="wCc" hidden>Giá bán = giá nhập + <span class="pctv">35</span>% giống cà phê túi, làm tròn lên nghìn đồng (trừ loại có giá bán tự đặt). Có thể đặt giá riêng cho gói 250 g và 500 g, bán 0,75 kg hay 1,5 kg thì app cộng các gói lại. Khách mua cacao cũng được tính vào mốc tặng quà 5 kg.</div>
     <div class="scroll" id="tCc"></div>
@@ -650,7 +661,7 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
       <p class="prev" id="ccV"></p><p class="err" id="ccE"></p>
     </form>
   </div>
-  <div class="card">
+  <div class="card" data-pgk="chai">
     <div class="qh"><h2>Cà phê chai (thành phẩm)</h2><button type="button" class="qm ql" aria-expanded="false" aria-controls="wChai" aria-label="Giải thích">?</button></div>
     <div class="why whyl" id="wChai" hidden>Giá bán do bạn tự đặt. Điền thêm giá vốn mỗi chai để app tính được lãi gộp.</div>
     <div class="scroll" id="tChai"></div>
@@ -1041,7 +1052,11 @@ $('#cRange').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(b.
 $('#cDay').addEventListener('change',()=>{const v=$('#cDay').value;kF='';if(v){cR='d';cDay=v}else{cR='m';cDay=''}selCust='';renderCust()});
 $('#cQ').addEventListener('input',()=>{cQ=$('#cQ').value;renderCust()});
 
+let pgF='';
+function pgApply(){for(const c of $$('[data-pgk]'))c.hidden=!!pgF&&c.dataset.pgk!==pgF;for(const b of $$('#pgc [data-pg]'))b.setAttribute('aria-pressed',b.dataset.pg===pgF)}
+$('#pgc').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b)return;pgF=b.dataset.pg===pgF?'':b.dataset.pg;pgApply();const t=$('#pgc');if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})};
 function renderPrices(M){
+  {const cc=bg.sp.filter(isCcP).length;$('#pgnT').textContent=bg.sp.length-cc;$('#pgnC').textContent=cc;$('#pgnH').textContent=bg.chai.length;pgApply()}
   const sold={};for(const r of M)if(r.type==='ban'&&r.sp){const n=nhomOf(r);sold[n+'|'+r.sp]=(sold[n+'|'+r.sp]||0)+(n==='chai'?+r.chai||0:+r.kg||0)}
   if(document.activeElement!==$('#pctIn'))$('#pctIn').value=bg.pct;
   const ml=mLabel(month).toLowerCase();

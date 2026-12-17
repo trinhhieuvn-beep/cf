@@ -808,7 +808,10 @@ const now=new Date();
 const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const dmy=s=>s?s.split('-').reverse().join('/'):'';
 const LS='caphe-rows',LB='caphe-banggia';
-const DEF={pct:35,sp:[{ten:'Robusta thường',nhap:180000,ban:245000},{ten:'Robusta honey',nhap:280000,ban:380000},{ten:'Robusta 100% quả chín',nhap:320000,ban:430000},{ten:'Cà phê R7',nhap:220000,ban:295000},{ten:'Cà phê Arabica',nhap:270000,ban:365000}],chai:[]};
+const DEF={pct:35,sp:[{ten:'Robusta thường',nhap:180000,ban:245000},{ten:'Robusta honey',nhap:280000,ban:380000},{ten:'Robusta 100% quả chín',nhap:320000,ban:430000},{ten:'Cà phê R7',nhap:220000,ban:295000},{ten:'Cà phê Arabica',nhap:270000,ban:365000},{ten:'Cacao thô nguyên chất',nhap:470000,ban:580000,loai:'cacao',goi:{'0.25':150000,'0.5':295000}},{ten:'Cacao hòa tan',nhap:370000,ban:460000,loai:'cacao',goi:{'0.25':120000,'0.5':235000}}],chai:[{ten:'Cà phê cốt',gia:65000,tu:'Cà phê R7',gam:80,khac:5000,von:0},{ten:'nâu',gia:79000,tu:'Cà phê R7',gam:80,khac:12000,von:0}]};
+// gộp sản phẩm còn thiếu (theo tên) từ bảng giá b vào a
+const bgKey=x=>String(x.ten||'').trim().toLowerCase();
+function bgMiss(a,b){const hs=new Set(a.sp.map(bgKey)),hc=new Set(a.chai.map(bgKey));return{sp:b.sp.filter(x=>!hs.has(bgKey(x))),chai:b.chai.filter(x=>!hc.has(bgKey(x)))}}
 const PORT=[0.25,0.5,0.75,1];
 const TAG={ban:'Bán',nhap:'Nhập',chi:'Chi'};
 const CHI_PRESET=['Tiền mặt bằng','Tiền điện','Tiền nước','Lương nhân viên','Vận chuyển','Bao bì, chai lọ','Gas','Khác'];
@@ -1670,9 +1673,11 @@ function bkPreview(d,src){
   const list=d.rows.map(cleanRow).filter(Boolean),have=new Set(rows.map(r=>r.id)),miss=list.filter(r=>!have.has(r.id));
   const nb=d.banggia&&Array.isArray(d.banggia.sp)?cleanBg(d.banggia):null,at=Date.parse(d.createdAt);
   const lgAll=Array.isArray(d.lichgiao)?d.lichgiao.map(cleanLg).filter(Boolean):[],haveL=new Set(lich.map(x=>x.id)),missL=lgAll.filter(x=>!haveL.has(x.id));
-  bkData={miss,nb,missL};
+  const mp=nb?bgMiss(bg,nb):null,mpN=mp?mp.sp.length+mp.chai.length:0;
+  bkData={miss,nb,missL,mp};
   $('#bkPrev').innerHTML=`<p>${esc(src)}${isFinite(at)?' lúc '+esc(fmtDT(at)):''}: <b>${list.length}</b> giao dịch, trong đó <b>${miss.length}</b> giao dịch chưa có trong app.`+(lgAll.length?` Có <b>${lgAll.length}</b> lịch giao, <b>${missL.length}</b> lịch chưa có.`:'')+`</p>`
-    +(nb?`<label class="chk"><input type="checkbox" id="bkPg"> Thay bảng giá hiện tại bằng bảng giá trong bản sao lưu (${nb.sp.length} loại túi, ${nb.chai.length} sản phẩm chai)</label>`:'')
+    +(mpN?`<label class="chk"><input type="checkbox" id="bkPm" checked> Thêm ${mpN} sản phẩm bảng giá đang thiếu: ${esc([...mp.sp,...mp.chai].map(x=>x.ten).join(', '))}</label>`:'')
+    +(nb?`<label class="chk"><input type="checkbox" id="bkPg"> Thay toàn bộ bảng giá hiện tại bằng bảng giá trong bản sao lưu (${nb.sp.length} loại túi, ${nb.chai.length} sản phẩm chai)</label>`:'')
     +`<div class="acts"><button type="button" class="btn cr" id="bkGo">Khôi phục</button><button type="button" class="btn gh" id="bkCancel">Huỷ</button></div>`;
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1681,8 +1686,8 @@ $('#bkPrev').onclick=async e=>{
   if(id==='bkCancel'){bkData=null;$('#bkPrev').innerHTML='';return}
   if(id!=='bkGo'||!bkData)return;
   if(cloud&&!store){$('#bkProg').textContent='Cần có mạng để khôi phục. Khi có mạng, tải lại trang rồi thử lại.';return}
-  const{miss,nb,missL}=bkData,usePg=!!$('#bkPg')?.checked;
-  if(!miss.length&&!missL.length&&!usePg){$('#bkProg').textContent='Không có gì cần khôi phục: mọi giao dịch và lịch giao trong file đều đã có.';return}
+  const{miss,nb,missL,mp}=bkData,usePg=!!$('#bkPg')?.checked,useMp=!usePg&&!!$('#bkPm')?.checked&&mp&&(mp.sp.length+mp.chai.length)>0;
+  if(!miss.length&&!missL.length&&!usePg&&!useMp){$('#bkProg').textContent='Không có gì cần khôi phục: mọi giao dịch và lịch giao trong file đều đã có.';return}
   e.target.disabled=true;let ok=0,fail=0;
   if(store){for(const r of miss){
       let done=false;for(let a=0;a<3&&!done;a++){try{await store.doc(r.id).set(r);done=true}catch(er){if(er.code==='resource_exhausted'||er.code==='unavailable')await sleep(2000);else break}}
@@ -1693,6 +1698,7 @@ $('#bkPrev').onclick=async e=>{
       done?okL++:fail++;$('#bkProg').textContent=`Đang khôi phục lịch giao ${okL}/${missL.length}…`}}
   else if(missL.length){lich.push(...missL);saveLgLocal();okL=missL.length}
   let pgOk=false;if(usePg&&nb){try{await savePrices(nb);pgOk=true}catch(er){fail++}}
+  else if(useMp){try{await savePrices({...bg,sp:[...bg.sp,...mp.sp],chai:[...bg.chai,...mp.chai]});pgOk=true}catch(er){fail++}}
   bkData=null;$('#bkPrev').innerHTML='';
   $('#bkProg').textContent=`Đã khôi phục ${ok} giao dịch${okL?`, ${okL} lịch giao`:''}${pgOk?' và bảng giá':''}.`+(fail?` ${fail} mục chưa khôi phục được, hãy chọn file và bấm Khôi phục lần nữa.`:'');
   render();
@@ -1978,7 +1984,8 @@ lgReset();setMode('tui',true);route(location.hash.slice(1));
   let cache=null;try{cache=JSON.parse(localStorage.getItem(LC))}catch(e){}
   if(!db&&!cache){
     try{rows=JSON.parse(localStorage.getItem(LS))||[]}catch(e){rows=[]}
-    try{bg=cleanBg(JSON.parse(localStorage.getItem(LB)))}catch(e){}
+    try{bg=cleanBg(JSON.parse(localStorage.getItem(LB)))||bg}catch(e){}
+    try{if(!localStorage.getItem('caphe-bgv2')){localStorage.setItem('caphe-bgv2','1');if(!bg.chai.length&&!bg.sp.some(isCcP)){const m=bgMiss(bg,cleanBg(DEF));if(m.sp.length||m.chai.length){bg={...bg,sp:[...bg.sp,...m.sp],chai:[...bg.chai,...m.chai]};localStorage.setItem(LB,JSON.stringify(bg))}}}}catch(e){}
     try{lich=(JSON.parse(localStorage.getItem(LL))||[]).map(cleanLg).filter(Boolean)}catch(e){lich=[]}
     try{cs=cleanCs(JSON.parse(localStorage.getItem(LCS)))}catch(e){cs=cleanCs(null)}
     st('Dữ liệu lưu trên điện thoại này');

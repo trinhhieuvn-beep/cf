@@ -464,6 +464,40 @@ details.cbd summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
 .cs4[hidden],.csg[hidden]{display:none!important}#csHint{margin:0 0 20px}
 .csg .kpi b{white-space:normal}
 @media(max-width:700px){.csg .kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.csg .kpi>div:first-child{grid-column:1/-1}}
+
+.aum{margin-top:8px;font-weight:600;color:var(--crema);min-height:36px}
+/* tổng kết năm */
+@media(min-width:901px){.yrb .acts .cr{flex:0 0 auto;min-width:260px}}
+.yrw{padding:18px max(5vw,16px) 4px}
+.yr{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.yrt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer;min-height:64px}
+.yri{flex:none;width:40px;height:40px;border-radius:12px;background:var(--roast);color:var(--crema);display:grid;place-items:center}.yri svg{width:22px;height:22px}
+.yrtt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.yrtt b{font-size:17px}.yrtt small{color:var(--mute);font-size:14px}
+.yrt .chev{font-size:24px;color:var(--mute);transition:transform .2s}.yrt[aria-expanded=true] .chev{transform:rotate(90deg)}
+.yrb{padding:0 16px 18px;border-top:1px solid var(--line)}
+.yrn{display:flex;align-items:center;gap:8px;padding:12px 0}.yrn strong{font-size:18px;min-width:52px;text-align:center}.yrn .qm{margin-left:auto}
+.yb{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}.yb:disabled{opacity:.35;cursor:default}
+.yrk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.yrk div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.yrk span{display:block;font-size:13px;color:var(--mute)}.yrk b{display:block;font-size:18px;margin-top:2px;overflow-wrap:anywhere}
+.yrk .hl{background:var(--roast);border-color:var(--roast);color:#f3e9df}.yrk .hl span{color:#c9b6a5}.yrk .hl b{color:var(--crema);font-size:20px}
+.yrk .neg b,.yrm .neg{color:var(--neg)}.yrk .hl.neg b{color:#ff9a8f}
+.yrsub{margin:10px 0 0;color:var(--mute);font-size:14px}
+.yrc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px 28px;margin:6px 0 14px}
+.yrc h3{font-size:15px;margin:12px 0 6px}
+.yrmo{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:4px 10px;width:100%;padding:6px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer;border-radius:0}
+.yrmo:hover{background:var(--sel)}.yrmo.cur>span:first-child{color:var(--crema);font-weight:700}
+.yrmo>span:first-child{font-size:14px;color:var(--mute)}
+.yrbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.yrbar i{display:block;height:100%;background:var(--crema);border-radius:5px}
+.yrmo b{font-size:14px;text-align:end;white-space:nowrap}.yrmo b small{display:block;font-weight:500;font-size:12px;color:var(--ok)}.yrmo b small.neg{color:var(--neg)}
+.yrg{font-size:14px;font-weight:700;color:var(--mute);margin:10px 0 2px;display:flex;justify-content:space-between}
+.yrp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.yrp span{min-width:0}.yrp span b{font-weight:600}.yrp span small,.yrp em small{display:block;color:var(--mute);font-size:12px;font-style:normal}
+.yrp em{font-style:normal;font-weight:700;text-align:end;white-space:nowrap}.yrp em small.l{color:var(--ok)}.yrp em small.neg{color:var(--neg)}
+.yrp .pb{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.yrp .pb i{display:block;height:100%;background:var(--crema)}
+.yr .em{color:var(--mute);font-size:14px;margin:6px 0}
+@media(max-width:900px){.yrk{grid-template-columns:repeat(2,minmax(0,1fr))}.yrk .hl{grid-column:1/-1}.yrc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.yrw{padding-top:14px}.yrt{padding:12px 14px}.yrb{padding:0 14px 16px}.yrk b{font-size:16px}.yrk .hl b{font-size:22px}}
 .hd{padding-top:calc(clamp(20px,3vw,36px) + env(safe-area-inset-top,0px))}
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
 .nhp,.nhbt{margin-bottom:env(safe-area-inset-bottom,0px)}
@@ -503,6 +537,17 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
     </div>
     <a href="#sao-luu" class="warnl" id="bkWarn" hidden>Đã hơn 1 tháng chưa tải file sao lưu về máy. Tải ngay →</a>
   </div></div>
+  <div class="wrap yrw"><section class="yr" aria-labelledby="yrH">
+    <button type="button" class="yrt" id="yrT" aria-expanded="false" aria-controls="yrB"><span class="yri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M8 16.5v-3M12 16.5v-5M16 16.5v-2"/></svg></span><span class="yrtt"><b id="yrH">Tổng kết năm</b><small id="yrS"></small></span><span class="chev" aria-hidden="true">›</span></button>
+    <div class="yrb" id="yrB" hidden>
+      <div class="yrn"><button type="button" class="yb" id="yrPrev" aria-label="Năm trước">‹</button><strong id="yrL"></strong><button type="button" class="yb" id="yrNext" aria-label="Năm sau">›</button><button type="button" class="qm ql" aria-expanded="false" aria-controls="wYr" aria-label="Giải thích">?</button></div>
+      <div class="why whyl" id="wYr" hidden>Cộng tất cả giao dịch trong năm. <b>Tiền lãi</b> tính giống từng tháng: tiền bán được − giá nhập của hàng đã bán − chi phí. <b>Tiền mặt thực còn</b> = tiền đã thu − tiền nhập hàng − chi phí, nên năm nào nhập nhiều hàng còn tồn kho thì số này thấp hơn tiền lãi. Bấm vào một tháng để xem chi tiết tháng đó.</div>
+      <div class="yrk" id="yrK"></div>
+      <p class="yrsub" id="yrSub"></p>
+      <div class="yrc"><div><h3>Từng tháng</h3><div id="yrM"></div></div><div><h3>Theo sản phẩm</h3><div id="yrPd"></div></div></div>
+      <div class="acts"><button type="button" class="btn cr" id="yrX">Tải Excel cả năm</button></div>
+    </div>
+  </section></div>
 </section>
 
 <section class="pane band" id="p-ban-hang" hidden><div class="wrap">
@@ -668,8 +713,9 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
     </section>
     <section class="bsec">
       <div class="qh"><h2>Tự động sao lưu hàng tuần</h2><button type="button" class="qm ql" aria-expanded="false" aria-controls="wAu" aria-label="Giải thích">?</button></div>
-      <div class="why whyl" id="wAu" hidden>Mỗi tuần, lần đầu có người mở app, app tự chép toàn bộ giao dịch, lịch giao và bảng giá thành một bản sao lưu, giữ 4 tuần gần nhất. Không cần bấm gì. Lỡ xoá nhầm thì bấm “Khôi phục” ở bản muốn lấy lại: app chỉ thêm lại những giao dịch và lịch giao bị mất, không xoá hay sửa gì của hiện tại. Bản tự động nằm cùng chỗ với dữ liệu của app, nên mỗi tháng vẫn nên tải 1 file sao lưu cất vào Drive hoặc Zalo cho chắc.</div>
+      <div class="why whyl" id="wAu" hidden>Mỗi tuần, lần đầu có người mở app, app tự chép toàn bộ giao dịch, lịch giao và bảng giá thành một bản sao lưu, giữ bản của từng tuần trong 4 tuần gần nhất, còn cũ hơn thì mỗi tháng giữ 1 bản (bản cuối tháng) trong suốt 1 năm. Không cần bấm gì. Muốn sao lưu ngay (ví dụ trước khi sửa nhiều) thì bấm “Sao lưu ngay”: bản của hôm nay sẽ được ghi mới. Lỡ xoá nhầm thì bấm “Khôi phục” ở bản muốn lấy lại: app chỉ thêm lại những giao dịch và lịch giao bị mất, không xoá hay sửa gì của hiện tại. Bản tự động nằm cùng chỗ với dữ liệu của app, nên mỗi tháng vẫn nên tải 1 file sao lưu cất vào Drive hoặc Zalo cho chắc.</div>
       <p class="binf" id="auInfo"></p>
+      <div class="acts"><button type="button" class="btn cr" id="auNow">Sao lưu ngay</button></div>
       <div id="auList" class="aul"></div>
     </section>
     <section class="bsec">
@@ -887,8 +933,44 @@ function render(){
   $('#lNhap').innerHTML=listOrEmpty(N,'nhap',{who:'Nhà cung cấp',empty:`Chưa nhập hàng trong ${ml}.`});
   $('#sumChi').innerHTML=`${esc(mLabel(month))}: <b>${C.length}</b> khoản · <b>${esc(vnd(t.chi))}</b>`;
   $('#lChi').innerHTML=listOrEmpty(C,'chi',{who:'Khoản chi',qty:false,empty:`Chưa có khoản chi trong ${ml}.`});
-  renderPrices(M);renderCust();if(!$('#p-khach-hang').hidden)renderCS();renderPicks();fillNames();renderBk();renderLg();
+  renderPrices(M);renderCust();if(!$('#p-khach-hang').hidden)renderCS();renderPicks();fillNames();renderBk();renderLg();renderYr();
 }
+// ----- tổng kết năm -----
+let yrY='',yrOpen=false;
+const yrOf=()=>yrY||month.slice(0,4);
+const yrRows=Y=>rows.filter(r=>(r.ngay||'').startsWith(Y+'-'));
+function renderYr(){
+  const Y=yrOf(),L=yrRows(Y),t=totals(L),thu=t.ban-t.no,tm=thu-t.nhap-t.chi,ys=[...new Set(rows.map(r=>(r.ngay||'').slice(0,4)).filter(x=>/^\d{4}$/.test(x)))].sort(),cy=tdy().slice(0,4);
+  $('#yrH').textContent='Tổng kết năm '+Y;
+  $('#yrS').textContent=t.don||t.nhap||t.chi?`Bán ${kfmt(t.ban)} · lãi ${t.lsc<0?'−':''}${kfmt(Math.abs(t.lsc))}`:'Chưa có giao dịch trong năm';
+  if(!yrOpen)return;
+  $('#yrL').textContent=Y;$('#yrX').textContent='Tải Excel năm '+Y;
+  $('#yrPrev').disabled=!ys.length||Y<=ys[0];$('#yrNext').disabled=Y>=(ys.length&&ys[ys.length-1]>cy?ys[ys.length-1]:cy);
+  const k=(l,v,c)=>`<div class="${c||''}"><span>${l}</span><b>${esc(v)}</b></div>`;
+  $('#yrK').innerHTML=k('Tiền lãi năm '+Y,vnd(t.lsc),'hl'+(t.lsc<0?' neg':''))+k('Doanh thu',vnd(t.ban))+k('Chi phí',vnd(t.chi))+k('Nhập hàng',vnd(t.nhap))+k('Tiền mặt thực còn',vnd(tm),tm<0?'neg':'');
+  const ck=Math.round((t.kg-t.ccKg)*100)/100,kh=customers(L).length;
+  $('#yrSub').textContent=t.don?'Cả năm đã bán '+[ck?fN(ck)+' kg cà phê túi':'',t.ccKg?fN(t.ccKg)+' kg cacao':'',t.chai?fN(t.chai)+' chai':''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' và $1')+` · ${t.don} đơn · ${kh} khách`+(t.no?` · khách còn nợ ${vnd(t.no)}`:'')+(t.unkN?` · ${t.unkN} đơn chưa có giá vốn nên chưa tính lãi`:''):'Năm này chưa có đơn bán nào.';
+  const ms=[];for(let i=1;i<=12;i++){const m=Y+'-'+pad(i),R=L.filter(r=>r.ngay.startsWith(m));if(R.length)ms.push({m,i,t:totals(R)})}
+  const mx=Math.max(1,...ms.map(x=>x.t.ban));
+  $('#yrM').innerHTML=ms.length?ms.map(({m,i,t:x})=>`<button type="button" class="yrmo${m===month?' cur':''}" data-ym="${m}" title="Xem tháng ${i}/${Y}"><span>Th ${i}</span><span class="yrbar"><i style="width:${x.ban?Math.max(2,x.ban/mx*100):0}%"></i></span><b>${esc(vnd(x.ban))}<small class="${x.lsc<0?'neg':''}">lãi ${esc(vnd(x.lsc))}</small></b></button>`).join(''):'<p class="em">Chưa có dữ liệu.</p>';
+  const G=[['tui','Cà phê túi','kg'],['cacao','Cacao','kg'],['chai','Cà phê chai','chai']],m=new Map();
+  for(const r of L){if(r.type!=='ban')continue;const n=nhomOf(r),g=n==='chai'?'chai':isCcR(r)?'cacao':'tui',sp=(r.sp||'Khác')+(r.combo?' (combo)':''),key=g+'|'+sp;
+    const c=m.get(key)||{g,sp,qty:0,tien:0,von:0,unk:0,don:0};c.don++;c.qty+=g==='chai'?(+r.chai||0):(+r.kg||0);c.tien+=+r.tien||0;const co=costOf(r);if(co===null)c.unk++;else c.von+=co;m.set(key,c)}
+  const P=[...m.values()];
+  $('#yrPd').innerHTML=P.length?G.map(([g,lab,u])=>{const l=P.filter(x=>x.g===g).sort((a,b)=>b.tien-a.tien);if(!l.length)return'';const st=l.reduce((a,x)=>a+x.tien,0),sq=l.reduce((a,x)=>a+x.qty,0);
+    return`<p class="yrg"><span>${lab} · ${esc(fN(Math.round(sq*100)/100))} ${u}</span><span>${esc(vnd(st))}</span></p>`+l.map(x=>{const lai=x.tien-x.von;return`<div class="yrp"><span><b>${esc(x.sp)}</b><small>${esc(fN(Math.round(x.qty*100)/100))} ${u} · ${x.don} đơn · ${t.ban?Math.round(x.tien/t.ban*100):0}% doanh thu</small></span><em>${esc(vnd(x.tien))}<small class="${x.unk&&!x.von?'':lai<0?'neg':'l'}">${x.unk&&!x.von?'chưa có giá vốn':'lãi '+esc(vnd(lai))+(x.unk?' *':'')}</small></em><span class="pb"><i style="width:${t.ban?x.tien/t.ban*100:0}%"></i></span></div>`}).join('')}).join(''):'<p class="em">Chưa bán sản phẩm nào.</p>';
+}
+$('#yrT').onclick=()=>{yrOpen=!yrOpen;$('#yrT').setAttribute('aria-expanded',yrOpen);$('#yrB').hidden=!yrOpen;renderYr()};
+$('#yrPrev').onclick=()=>{yrY=String(+yrOf()-1);renderYr()};
+$('#yrNext').onclick=()=>{yrY=String(+yrOf()+1);renderYr()};
+$('#yrM').onclick=e=>{const b=e.target.closest('[data-ym]');if(!b)return;month=b.dataset.ym;yrY='';clearQd();render();scrollTo({top:0,behavior:'smooth'})};
+$('#yrX').onclick=async()=>{
+  if(!window.XLSX){toast('Đang tải công cụ Excel, thử lại sau vài giây');return}
+  if(!dl){toast('Mở trang này trên claude.ai để tải file Excel');return}
+  const Y=yrOf(),list=yrRows(Y);if(!list.length){toast('Năm '+Y+' chưa có giao dịch');return}
+  try{const r=await dl.save({filename:`so-ban-ca-phe-nam-${Y}.xlsx`,data:buildBook(list,'Báo cáo năm '+Y)});if(r.status==='saved')toast('Đã tải file Excel năm '+Y)}
+  catch(e){if(e.code==='declined')return;toast(e.code==='rate_limited'?'Đang có hộp thoại tải về, thử lại sau':'Không tải được file Excel')}
+};
 
 let cR='m',cDay='',cQ='';
 function custRows(){const T=tdy();if(cR==='m')return inMonth();if(cR==='d')return rows.filter(r=>r.ngay===cDay);if(cR==='0')return rows.filter(r=>r.ngay===T);if(cR==='1'){const y=addD(T,-1);return rows.filter(r=>r.ngay===y)}const f=addD(T,-6);return rows.filter(r=>r.ngay>=f&&r.ngay<=T)}
@@ -1158,19 +1240,20 @@ const nhList=()=>{const T=tdy();return lich.filter(x=>!x.xong&&x.ngay<=T).sort(b
 const nhSeen=()=>{try{return localStorage.getItem(NH)||''}catch(e){return''}};
 function nhDismiss(){nhOpen=false;try{localStorage.setItem(NH,nhKey)}catch(e){}renderNhac()}
 function renderNhac(){
-  const s=nhSlot(),L=nhList(),T=tdy(),T1=addD(T,1),M=s===20?lich.filter(x=>!x.xong&&x.ngay===T1).sort(byWhen):[],B=$('#nhB'),P=$('#nhP');
-  if(!s||!L.length&&!M.length){B.hidden=P.hidden=true;nhOpen=false;return}
-  const key=T+'|'+s;if(key!==nhKey){nhKey=key;if(nhSeen()!==key)nhOpen=true}
-  B.hidden=nhOpen;P.hidden=!nhOpen;$('#nhN').textContent=L.length+M.length;
+  const s=nhSlot(),L=nhList(),T=tdy(),T1=addD(T,1),M=lich.filter(x=>!x.xong&&x.ngay===T1).sort(byWhen),B=$('#nhB'),P=$('#nhP');
+  if(!L.length&&!M.length){B.hidden=P.hidden=true;nhOpen=false;return}
+  const auto=s&&(L.length||s===20);
+  if(auto){const key=T+'|'+s;if(key!==nhKey){nhKey=key;if(nhSeen()!==key)nhOpen=true}}
+  B.hidden=nhOpen;P.hidden=!nhOpen;const full=s===20||!auto||!L.length;$('#nhN').textContent=L.length+(full?M.length:0);
   if(!nhOpen)return;
   const tod=L.filter(x=>x.ngay===T),od=L.length-tod.length,again=s===7&&nhSeen()===T+'|6';
-  $('#nhS').textContent=`${pad(s)}:00 · ${dLab(T)}`;
+  $('#nhS').textContent=auto?`${pad(s)}:00 · ${dLab(T)}`:`Lịch giao · ${dLab(T)}`;
   const item=(x,k)=>{const o=k==='d'&&x.ngay<T,tel=telOf(x.sdt),meta=[x.sdt?esc(x.sdt):'',esc(x.diachi),esc(x.ghichu)].filter(Boolean).join(' · ');
     return`<div class="nhb1${o?' od':''}"><span class="tm">${o?'Quá hạn '+esc(dLab(x.ngay)):(k==='m'?'Mai ':'')+(x.gio?esc(x.gio):k==='m'?'trong ngày':'Trong ngày')}</span> · <b>${esc(x.ten)}</b>${x.noidung?' · '+esc(x.noidung):''}${meta?`<span class="mt">${meta}</span>`:''}
       <div class="ac">${k==='d'?`<button type="button" class="ok" data-nhd="${esc(x.id)}">Đã giao</button>`:''}${tel?`<a href="tel:${esc(tel)}">Gọi</a>`:''}</div></div>`};
   const due=(tod.length?`còn <b>${tod.length} đơn</b> chưa giao`:'')+(od?`${tod.length?', và ':''}<b>${od} đơn quá hạn</b> chưa giao`:'');
   let h;
-  if(s===20)h=`<p class="nhb1">Kiểm tra cuối ngày: ${L.length?'hôm nay '+due+':':'hôm nay đã giao hết 👍'}</p>`+L.map(x=>item(x,'d')).join('')
+  if(full)h=(!auto&&L.length?`<p class="nhb1">Hôm nay ${due}:</p>`+L.map(x=>item(x,'d')).join(''):s===20?`<p class="nhb1">Kiểm tra cuối ngày: ${L.length?'hôm nay '+due+':':'hôm nay đã giao hết 👍'}</p>`+L.map(x=>item(x,'d')).join(''):`<p class="nhb1">Hôm nay không còn đơn nào cần giao.</p>`)
     +(M.length?`<p class="nhb1">Ngày mai (${esc(dLab(T1))}) có <b>${M.length} đơn</b> cần giao:</p>`+M.map(x=>item(x,'m')).join(''):`<p class="nhb1">Ngày mai chưa có lịch giao.</p>`);
   else h=`<p class="nhb1">${(again?'Nhắc lại lúc 7h: ':s===6?'Chào buổi sáng! ':'')+(tod.length?`Hôm nay còn <b>${tod.length} đơn</b> cần giao`:'Hôm nay không có đơn mới')+(od?`, và <b>${od} đơn quá hạn</b> chưa giao`:'')}:</p>`+L.map(x=>item(x,'d')).join('');
   $('#nhM').innerHTML=h;
@@ -1602,8 +1685,8 @@ $('#bkPrev').onclick=async e=>{
 // ----- tự động sao lưu hàng tuần -----
 // Cloud: mỗi bản chia thành nhiều tài liệu tudong/<ngày>-<i> (250 giao dịch / tài liệu), danh sách ở caidat/tudong.
 // Không có db (bản APK, trình duyệt): lưu trong localStorage của máy, giữ 2 bản.
-const LAU='caphe-tudong',AU_KEEP=4,AU_CH=250;
-let auIdx=[],auRef=null,auCol=null,auReady=false,auBusy=false,srvRows=false,auErr='';
+const LAU='caphe-tudong',AU_KEEP=4,AU_MON=12,AU_CH=250;
+let auAll=false,auIdx=[],auRef=null,auCol=null,auReady=false,auBusy=false,srvRows=false,auErr='';
 const auClean=l=>Array.isArray(l)?l.filter(x=>x&&D_RE.test(String(x.id))).map(x=>({id:String(x.id),at:+x.at||0,count:+x.count||0,nlich:+x.nlich||0,parts:Math.max(1,Math.min(200,+x.parts||1))})).sort((a,b)=>b.id.localeCompare(a.id)):[];
 const wkStart=d=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()-(x.getDay()+6)%7);return ymd(x)};
 const auLocal=()=>{try{const o=JSON.parse(localStorage.getItem(LAU));return o&&typeof o==='object'?o:{}}catch(e){return{}}};
@@ -1613,11 +1696,18 @@ function maybeAuto(){
   if(auIdx.some(x=>x.id>=wkStart(tdy())))return;
   doAuto();
 }
+// 4 tuần gần nhất: mỗi tuần giữ bản mới nhất (tuần này tới 3 bản để "Sao lưu ngay" không đè bản đầu tuần);
+// cũ hơn: mỗi tháng giữ 1 bản (bản cuối tháng), đủ 12 tháng = 1 năm
+function auKeep(all){const out=[],wk=new Map(),mo=new Set(),cur=wkStart(tdy()),y1=addD(tdy(),-366);
+  for(const x of all){const w=wkStart(x.id),n=wk.get(w)||0;
+    if(wk.has(w)||wk.size<AU_KEEP){if(n>=(w===cur?3:1))continue;wk.set(w,n+1);out.push(x);continue}
+    const m=x.id.slice(0,7);if(x.id<y1||mo.has(m)||mo.size>=AU_MON)continue;mo.add(m);out.push(x)}
+  return out}
 async function doAuto(){
   auBusy=true;auErr='';const id=tdy(),at=Date.now(),R=rows.slice(),L=lich.slice(),n=Math.max(1,Math.ceil(R.length/AU_CH),Math.ceil(L.length/AU_CH));
   const ent={id,at,count:R.length,nlich:L.length,parts:n},all=[ent,...auIdx.filter(x=>x.id!==id)].sort((a,b)=>b.id.localeCompare(a.id));
   try{
-    if(cloud){const keep=all.slice(0,AU_KEEP),old=all.slice(AU_KEEP);
+    if(cloud){const keep=auKeep(all),old=all.filter(x=>!keep.includes(x));
       for(let i=0;i<n;i++)await withTO(auCol.doc(id+'-'+i).set({ngay:id,at,i,n,rows:R.slice(i*AU_CH,(i+1)*AU_CH),lich:L.slice(i*AU_CH,(i+1)*AU_CH),...(i===0?{bg}:{})}),20000);
       await withTO(auRef.set({list:keep}),15000);auIdx=keep;
       for(const o of old)for(let i=0;i<o.parts;i++){try{await auCol.doc(o.id+'-'+i).delete()}catch(e){}}}
@@ -1627,7 +1717,7 @@ async function doAuto(){
         try{localStorage.setItem(LAU,JSON.stringify({list:keep,data:d2}));break}catch(e){if(keep.length<=1){auErr='Máy hết chỗ lưu bản tự động, hãy tải file sao lưu.';keep=auIdx;break}keep=keep.slice(0,keep.length-1)}}
       auIdx=keep}
   }catch(e){auErr='Lần tự sao lưu vừa rồi chưa xong, app sẽ thử lại lần sau mở app.'}
-  auBusy=false;renderAuto();
+  auBusy=false;renderAuto();return !auErr;
 }
 async function auLoad(e){
   if(cloud){if(!auCol)throw new Error('offline');const R=[],L=[];let b=null;
@@ -1638,10 +1728,20 @@ async function auLoad(e){
 }
 function renderAuto(){
   const box=$('#auList');if(!box)return;const l=auIdx;
-  $('#auInfo').textContent=auErr||(l.length?`Đang bật · bản gần nhất ${fmtDT(l[0].at)} · có ${l.length} bản, giữ ${cloud?AU_KEEP:2} tuần gần nhất`:cloud&&!auReady?'Đang kiểm tra bản sao lưu tự động…':rows.length?'Đang bật · bản đầu tiên sẽ được tạo ngay khi dữ liệu tải xong.':'Đang bật · khi có giao dịch, app sẽ tự sao lưu mỗi tuần.');
-  box.innerHTML=l.map(x=>`<div class="aui"><div class="aut"><b>${esc(dayHead(x.id))}/${x.id.slice(0,4)}</b><small>${x.count} giao dịch · ${x.nlich} lịch giao · lúc ${esc(fmtDT(x.at).slice(11))}</small></div><div class="aua"><button type="button" class="sm" data-aur="${esc(x.id)}">Khôi phục</button><button type="button" class="sm" data-aud="${esc(x.id)}">Tải file</button></div></div>`).join('');
+  $('#auInfo').textContent=auErr||(l.length?`Đang bật · bản gần nhất ${fmtDT(l[0].at)} · có ${l.length} bản, giữ ${cloud?'mỗi tuần trong 4 tuần gần nhất và mỗi tháng 1 bản trong 1 năm':'2 bản gần nhất'}`:cloud&&!auReady?'Đang kiểm tra bản sao lưu tự động…':rows.length?'Đang bật · bản đầu tiên sẽ được tạo ngay khi dữ liệu tải xong.':'Đang bật · khi có giao dịch, app sẽ tự sao lưu mỗi tuần.');
+  const sh=auAll?l:l.slice(0,5);
+  box.innerHTML=sh.map(x=>`<div class="aui"><div class="aut"><b>${esc(dayHead(x.id))}/${x.id.slice(0,4)}</b><small>${x.count} giao dịch · ${x.nlich} lịch giao · lúc ${esc(fmtDT(x.at).slice(11))}</small></div><div class="aua"><button type="button" class="sm" data-aur="${esc(x.id)}">Khôi phục</button><button type="button" class="sm" data-aud="${esc(x.id)}">Tải file</button></div></div>`).join('')+(l.length>5?`<button type="button" class="lk aum" data-aum="1">${auAll?'Thu gọn':`Xem thêm ${l.length-5} bản cũ hơn`}</button>`:'');
 }
+$('#auNow').onclick=async()=>{
+  if(auBusy)return;if(!rows.length&&!lich.length){toast('Chưa có dữ liệu để sao lưu');return}
+  if(cloud&&!(auCol&&auRef&&srvRows)){toast('Cần có mạng để sao lưu online, thử lại khi có mạng');return}
+  if(outbox.length){toast('Đang đồng bộ dữ liệu, đợi vài giây rồi bấm lại');return}
+  const b=$('#auNow');b.disabled=true;b.textContent='Đang sao lưu…';
+  const ok=await doAuto();b.disabled=false;b.textContent='Sao lưu ngay';
+  toast(ok?`Đã sao lưu ${rows.length} giao dịch lúc ${fmtDT(Date.now()).slice(11)}`:(auErr||'Chưa sao lưu được, thử lại sau'));
+};
 $('#auList').onclick=async e=>{
+  if(e.target.closest('[data-aum]')){auAll=!auAll;renderAuto();return}
   const b=e.target.closest('[data-aur],[data-aud]');if(!b)return;const x=auIdx.find(y=>y.id===(b.dataset.aur||b.dataset.aud));if(!x)return;
   b.disabled=true;let d;try{d=await auLoad(x)}catch(er){b.disabled=false;toast(cloud?'Không đọc được bản sao lưu này, kiểm tra mạng rồi thử lại':'Không còn bản sao lưu này trên máy');return}b.disabled=false;
   if(b.dataset.aur){$('#bkProg').textContent='';bkPreview(d,'Bản tự động');$('#bkPrev').scrollIntoView({block:'nearest',behavior:'smooth'});return}

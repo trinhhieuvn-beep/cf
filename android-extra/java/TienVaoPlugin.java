@@ -19,6 +19,32 @@ public class TienVaoPlugin extends Plugin {
     @Override
     public void load() {
         inst = this;
+        try { baoThucChannel(); } catch (Exception ignored) {}
+    }
+
+    /** Kênh thông báo "Báo thức giao hàng": kêu bằng chuông báo thức, rung dài, hiện cả trên màn hình khoá. */
+    private void baoThucChannel() {
+        if (android.os.Build.VERSION.SDK_INT < 26) return;
+        android.app.NotificationManager nm = getContext().getSystemService(android.app.NotificationManager.class);
+        if (nm == null || nm.getNotificationChannel("bao-thuc") != null) return;
+        android.app.NotificationChannel ch = new android.app.NotificationChannel("bao-thuc", "Báo thức giao hàng (trước 12 tiếng)", android.app.NotificationManager.IMPORTANCE_HIGH);
+        ch.setDescription("Kêu chuông báo thức 12 tiếng trước giờ hẹn giao");
+        android.net.Uri u = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_ALARM);
+        if (u == null) u = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION);
+        ch.setSound(u, new android.media.AudioAttributes.Builder()
+            .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+        ch.enableVibration(true);
+        ch.setVibrationPattern(new long[] {0, 900, 500, 900, 500, 900, 500, 900});
+        ch.enableLights(true);
+        ch.setLockscreenVisibility(android.app.Notification.VISIBILITY_PUBLIC);
+        ch.setBypassDnd(true);
+        nm.createNotificationChannel(ch);
+    }
+
+    @PluginMethod
+    public void baoThuc(PluginCall call) {
+        try { baoThucChannel(); call.resolve(); } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
     }
 
     static void emit(JSONObject o) {

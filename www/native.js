@@ -1,6 +1,7 @@
 /* Cầu nối giữa app và điện thoại Android (Capacitor).
    - Lưu / gửi file (Excel, sao lưu, lịch) qua bảng Chia sẻ của điện thoại.
    - Thông báo nhắc giao hàng lúc 6h, 7h sáng và 8h tối, kể cả khi đang dùng app khác.
+   - Báo thức (chuông báo thức) 12 tiếng trước giờ hẹn giao của từng đơn.
    - Đọc tin báo tiền vào để app tự tích "đã trả" (TienVao). */
 (function () {
   var C = window.Capacitor;
@@ -29,7 +30,7 @@
   };
 
   // ----- thông báo nhắc giao -----
-  var lich = [], tmr = 0, perm = null, CH = 'giao-hang';
+  var lich = [], tmr = 0, perm = null, CH = 'giao-hang', BT = 'bao-thuc', BT_H = 12, BT_GIO = '07:00', btCh = false;
   async function ensurePerm() {
     if (perm !== null) return perm;
     try {
@@ -83,14 +84,41 @@
     }
     return out;
   }
+  // báo thức 12 tiếng trước giờ hẹn giao; đơn không ghi giờ thì coi như giao lúc 07:00
+  function buildBT() {
+    var now = Date.now(), end = now + 15 * 864e5, g = {};
+    lich.forEach(function (x) {
+      if (!x || x.xong || !/^\d{4}-\d{2}-\d{2}$/.test(x.ngay)) return;
+      var gio = /^\d{1,2}:\d{2}$/.test(x.gio || '') ? x.gio : BT_GIO, hm = gio.split(':');
+      var t = new Date(x.ngay + 'T00:00'); t.setHours(+hm[0], +hm[1], 0, 0);
+      var at = t.getTime() - BT_H * 36e5;
+      if (at <= now + 30000 || at > end) return;
+      (g[at] = g[at] || []).push(x);
+    });
+    return Object.keys(g).map(Number).sort().slice(0, 60).map(function (at, k) {
+      var xs = g[at].sort(byWhen), x = xs[0], d = new Date(at + BT_H * 36e5);
+      var when = x.gio ? 'lúc ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' ' + lab(x.ngay) : 'ngày ' + lab(x.ngay);
+      var lines = xs.map(function (y) { return '• ' + (y.gio || 'Trong ngày') + ' · ' + y.ten + (y.noidung ? ' – ' + y.noidung : '') + (y.diachi ? ' · ' + y.diachi : ''); });
+      return { id: 2000 + k, title: '⏰ Còn 12 tiếng: giao ' + (xs.length > 1 ? xs.length + ' đơn' : x.ten) + ' ' + when,
+        body: lines.slice(0, 2).join('\n') + (lines.length > 2 ? '\n…' : ''), largeBody: lines.join('\n'),
+        channelId: btCh ? BT : CH, schedule: { at: new Date(at), allowWhileIdle: true }, extra: { go: 'lich-giao' } };
+    });
+  }
+  async function ensureBT() {
+    if (btCh) return;
+    var TP = P.TienVao || (typeof C.registerPlugin === 'function' ? C.registerPlugin('TienVao') : null);
+    try { if (TP && TP.baoThuc) { await TP.baoThuc(); btCh = true; return; } } catch (e) {}
+    try { await LN.createChannel({ id: BT, name: 'Báo thức giao hàng (trước 12 tiếng)', importance: 5, visibility: 1, vibration: true }); btCh = true; } catch (e) {}
+  }
   async function apply() {
     if (!LN || !(await ensurePerm())) return;
     try {
       var p = await LN.getPending();
-      var ids = (p.notifications || []).map(function (n) { return { id: Number(n.id) }; }).filter(function (n) { return n.id >= 1000 && n.id < 2000; });
+      var ids = (p.notifications || []).map(function (n) { return { id: Number(n.id) }; }).filter(function (n) { return n.id >= 1000 && n.id < 3000; });
       if (ids.length) await LN.cancel({ notifications: ids });
     } catch (e) {}
-    var list = build();
+    await ensureBT();
+    var list = build().concat(buildBT());
     if (list.length) await LN.schedule({ notifications: list });
   }
   if (LN) {

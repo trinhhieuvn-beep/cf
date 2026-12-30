@@ -502,7 +502,7 @@ details.cbd summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
 }
 /* đăng nhập, hoạt động, gửi */
 .whoc{margin-left:10px;padding:2px 10px;border-radius:999px;border:1px solid #ffffff38;background:#ffffff14;color:#f3e9df;font:inherit;font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;cursor:pointer;vertical-align:1px}
-body.guest #tabs,body.guest #p-tong-quan .ph.sp,body.guest #nhB,body.guest #nhP{display:none!important}.whoc.gin{background:var(--crema);color:#2a1810;border-color:var(--crema);font-weight:700}
+body.guest #tabs,body.guest #p-tong-quan .ph.sp,body.guest #nhB,body.guest #nhP,body.guest #tvCard{display:none!important}.whoc.gin{background:var(--crema);color:#2a1810;border-color:var(--crema);font-weight:700}
 .bkall{display:flex;gap:8px;align-items:flex-start;background:#fff6e6;border:1px solid var(--crema);border-radius:12px;padding:10px;margin:8px 0}.bkall input{margin-top:4px;flex:none}
 .bkbt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.bkbt .btn{min-height:52px;font-size:17px}.rsp{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}#multi:has(#appUrl:not([hidden])){display:none}
 .lgn{position:fixed;inset:0;z-index:60;background:radial-gradient(130% 120% at 0% 0%,#6e1a2a 0%,#45191a 38%,#2a1810 72%);display:grid;place-items:center;padding:20px;overflow:auto}
@@ -695,7 +695,7 @@ form.pqr{grid-template-columns:1fr;background:var(--sel);border-radius:14px;padd
 .knr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}.knr:last-child{border-bottom:0}
 .knr small{display:block;font-size:13px;color:var(--mute);line-height:1.35}.knr .r{text-align:right;white-space:nowrap}.knr .r b{font-size:15px}.knr .het{color:#c0392b;font-weight:700}
 .kns{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.kns summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:6px 0}.kns .g2f{margin-top:8px}.kns label{font-size:13px}.kr .knt{color:#c0392b}
-#ivM:not([hidden])~.toast{z-index:85}.ivw{display:grid;gap:6px}.ivsh input{max-width:170px}.odsh{display:block;margin:8px 0 4px}.odsh input{max-width:200px}.ivpay{min-height:40px;font-size:15px;padding-inline:14px;border-color:#2e7d4f;color:#2e7d4f;font-weight:700;justify-self:start}.ivno{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#9a2a1c;cursor:pointer}.ivno input{width:20px;height:20px;accent-color:#9a2a1c;flex:none;margin:0}
+#ivM:not([hidden])~.toast{z-index:85}.ivw{display:grid;gap:6px}.tvc{margin-bottom:14px}.tvc.tvx{padding-top:10px;padding-bottom:10px}.tvc.tvx .qh{margin-bottom:0}.tvtg{flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:40px}.tvtg h2{margin:0;flex:1;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.tvar{font-size:18px;color:var(--muted,#8a7a6a)}.tvsum{margin:4px 0 0}.tvc h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tvl{list-style:none;margin:8px 0 0;padding:0}.tvl li{padding:10px 0;border-top:1px solid var(--line,#e6d8c8)}.tvl li.cho{background:#fff6e6;margin:0 -10px;padding:10px}.tvh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tvh b{color:#2e7d4f;font-size:17px}.tvh small{color:#8a7a6c}.tvn{margin:2px 0 4px;word-break:break-word}.tvr{font-size:14px}.tvo{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tvo .sm{min-height:38px;text-align:start}.tvoff{color:#9a2a1c}.ivsh input{max-width:170px}.odsh{display:block;margin:8px 0 4px}.odsh input{max-width:200px}.ivpay{min-height:40px;font-size:15px;padding-inline:14px;border-color:#2e7d4f;color:#2e7d4f;font-weight:700;justify-self:start}.ivno{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#9a2a1c;cursor:pointer}.ivno input{width:20px;height:20px;accent-color:#9a2a1c;flex:none;margin:0}
 .hdm{position:fixed;inset:0;z-index:80;background:rgba(20,10,6,.72);display:grid;place-items:center;padding:12px}.hdm[hidden]{display:none}
 .hdc{background:var(--card);color:var(--ink);border-radius:18px;width:min(520px,100%);max-height:calc(100dvh - 24px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:8px;padding:14px 16px}
 .hdt{display:flex;justify-content:space-between;align-items:center}.hdt b{font-size:17px}.hdw{overflow:auto;border-radius:12px;background:#1d1410}.hdw img{display:block;width:100%;height:auto}
@@ -2457,6 +2457,76 @@ function hdFromRow(r){const lx=!r.don&&lich.find(x=>(x.ban||[]).includes(r.id));
   hdShow(R,{ten:r.ten,sdt:c.sdt||'',diachi:c.diachi||'',ngay:r.ngay,id:r.don||r.id,paid:R.every(y=>y.daThu)})}
 function hdAfter(id){const y=lich.find(z=>z.id===id);if(y&&y.xong&&lgRows(y).length)hdFromLg(y)}
 function hdFromLg(x){const R=lgRows(x);hdShow(R,{ten:x.ten,sdt:x.sdt,diachi:x.diachi,ngay:R[0]?R[0].ngay:x.ngay,id:(R.find(y=>y.don)||{}).don||x.id,paid:lgPaid(x),hen:x.xong?'':dmy(x.ngay)+(x.gio?' '+x.gio:'')})}
+// ----- Tiền vào tự động: đọc tin báo biến động số dư trên điện thoại (chỉ app Android) -----
+const TV=window.NATIVE&&window.NATIVE.tv,LTV='caphe-tienvao';let tvLog=[],tvBusy=false,tvAgain=false,tvOnNow=null,tvAll=false;
+try{tvLog=JSON.parse(localStorage.getItem(LTV))||[]}catch(e){tvLog=[]}
+const tvSave=()=>{tvLog=tvLog.slice(-80);try{localStorage.setItem(LTV,JSON.stringify(tvLog))}catch(e){}};
+function tvParse(t){t=String(t||'');const m=t.match(/\+\s?(\d{1,3}(?:[.,]\d{3})+|\d{4,})/),c=asc(t).toUpperCase().replace(/\s+/g,' ').match(/HD ?(\d{4}) ?([A-Z0-9]{3})(?![A-Z0-9])/);
+  return{tien:m?+m[1].replace(/[.,]/g,''):0,suf:c?c[2]:'',so:c?'HD'+c[1]+c[2]:''}}
+function tvND(t){t=String(t||'').replace(/\s+/g,' ').trim();const m=t.match(/(?:\bND\b|N[ộo]i dung|\bNOI DUNG\b|\bMo ta\b|M[ôo] t[ảa])\s*[:\-]?\s*(.+)/i);return(m?m[1]:t).slice(0,90)}
+// các đơn còn nợ, gom theo đơn; S = các đuôi mã hóa đơn có thể có của đơn đó
+function tvGroups(){const dk=donKeyer(),M=new Map();for(const r of rows){if(r.type!=='ban'||r.daThu)continue;const k=dk(r);if(!M.has(k))M.set(k,[]);M.get(k).push(r)}
+  return[...M.values()].map(G=>{const S=new Set(),add=x=>{const v=String(x||'').replace(/[^a-z0-9]/gi,'').slice(-3).toUpperCase();if(v.length===3)S.add(v)};
+    G.forEach(r=>{add(r.don);add(r.id)});const lx=lich.find(x=>(x.ban||[]).some(id=>G.some(r=>r.id===id)));if(lx)add(lx.id);
+    return{G,ten:cname(G[0]),S,tien:G.reduce((a,r)=>a+rT(r),0),ngay:G.reduce((m,r)=>r.ngay>m?r.ngay:m,'')}})}
+function tvMatch(p,text){const gs=tvGroups(),opts=[],seen=new Set(),addO=(lab,ids,t)=>{const k=ids.slice().sort().join(' ');if(!ids.length||seen.has(k))return;seen.add(k);opts.push({lab,ids,tien:t})};
+  let C=p.suf?gs.filter(g=>g.S.has(p.suf)):[];
+  if(C.length>1){const nt=asc(text).toLowerCase(),C2=C.filter(g=>asc(g.ten).toLowerCase().split(' ').some(w=>w.length>2&&nt.includes(w)));if(C2.length)C=C2}
+  let auto=null;
+  for(const g of C){const D=hdDebts(g.G,{ten:g.ten,ngay:'9999-12-31'});let ids=g.G.map(r=>r.id),t=g.tien;const ex=[[ids.slice(),t,`${g.ten} · đơn ${dmy(g.ngay).slice(0,5)}`]];
+    D.forEach((d,k)=>{ids=ids.concat(d.ids);t+=d.tien;ex.push([ids.slice(),t,`${g.ten} · đơn ${dmy(g.ngay).slice(0,5)} + ${k+1} đơn nợ cũ`])});
+    for(const [I,T,L] of ex){if(T===p.tien&&C.length===1&&!auto)auto={lab:L,ids:I,tien:T};addO(L+' · '+vnd(T),I,T)}}
+  if(!auto){for(const g of gs)if(g.tien===p.tien)addO(`${g.ten} · đơn ${dmy(g.ngay).slice(0,5)} · ${vnd(g.tien)}`,g.G.map(r=>r.id),g.tien);
+    const byC=new Map();for(const g of gs){const k=norm(g.ten);if(!byC.has(k))byC.set(k,[]);byC.get(k).push(g)}
+    for(const L of byC.values())if(L.length>1){const t=L.reduce((a,g)=>a+g.tien,0);if(t===p.tien)addO(`${L[0].ten} · trả hết ${L.length} đơn · ${vnd(t)}`,L.flatMap(g=>g.G.map(r=>r.id)),t)}}
+  return{auto,opts:opts.slice(0,6)}}
+async function tvPay(e,o,how){const U=o.ids.map(id=>rows.find(r=>r.id===id)).filter(r=>r&&!r.daThu);
+  for(const r of U)await put({...r,daThu:true});e.st='ok';e.how=how;e.paid={lab:o.lab,ids:U.map(r=>r.id)};tvSave();tvRender();
+  hdAdd('sua',`Tiền vào ${vnd(e.tien)} · ${how==='auto'?'app tự tích':'tích'} đã trả: ${o.lab}`);
+  toast(`💰 Tiền vào ${vnd(e.tien)} · đã tích trả: ${o.lab}`,()=>tvUndo(e.id),'Hoàn tác')}
+async function tvUndo(id){const e=tvLog.find(x=>x.id===id);if(!e||!e.paid)return;try{for(const rid of e.paid.ids){const r=rows.find(y=>y.id===rid);if(r&&r.daThu)await put({...r,daThu:false})}
+  e.st='cho';delete e.paid;delete e.how;tvSave();tvRender();toast('Đã hoàn tác, các đơn trở lại “Còn nợ”')}catch(er){toast(errMsg(er))}}
+async function tvHandle(it){if(tvLog.some(x=>x.id===it.id))return;const text=(it.title||'')+'\n'+(it.text||''),p=tvParse(text);
+  const e={id:it.id,ts:+it.ts||Date.now(),tien:p.tien,nd:tvND(it.text||text),so:p.so,src:it.title||'',st:p.tien?'cho':'bo',opts:[]};
+  if(p.tien){const m=tvMatch(p,text);e.opts=m.opts;tvLog.push(e);tvSave();if(m.auto)await tvPay(e,m.auto,'auto');else{tvRender();toast(`💰 Tiền vào ${vnd(p.tien)} · ${m.opts.length?'cần chọn đơn':'chưa khớp đơn nào'} · xem ở mục Đơn hàng`)}}
+  else{tvLog.push(e);tvSave()}}
+async function tvPull(){if(!TV)return;if(tvBusy){tvAgain=true;return}tvBusy=true;
+  try{do{tvAgain=false;const L=await TV.pending(),done=[];for(const it of L){if(!it||!it.id)continue;try{await tvHandle(it);done.push(it.id)}catch(er){}}if(done.length)await TV.ack(done)}while(tvAgain)}catch(er){}
+  tvBusy=false;tvRender()}
+async function tvStat(){if(!TV)return;try{tvOnNow=await TV.status()}catch(e){tvOnNow=false}tvRender()}
+let tvOpen=localStorage.getItem('caphe-tv-mo')==='1';
+function tvRender(){if(!TV)return;let c=$('#tvCard');
+  if(!c){c=document.createElement('div');c.className='card tvc';c.id='tvCard';$('#lgAdd').before(c);
+    c.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.id==='tvOn'){try{await TV.openSettings()}catch(er){toast(errMsg(er))}return}
+      if(b.id==='tvInfo'){try{await TV.openAppInfo()}catch(er){toast(errMsg(er))}return}
+      if(b.id==='tvTg'){tvOpen=!tvOpen;try{localStorage.setItem('caphe-tv-mo',tvOpen?'1':'0')}catch(er){}tvRender();return}
+      if(b.id==='tvMore'){tvAll=!tvAll;tvRender();return}
+      if(b.id==='tvHelp'){const w=$('#tvW');w.hidden=!w.hidden;b.setAttribute('aria-expanded',!w.hidden);return}
+      const x=tvLog.find(y=>y.id===b.dataset.tv);if(!x)return;
+      if(b.dataset.tvu){tvUndo(x.id);return}
+      if(b.dataset.tvx){x.st='bo';tvSave();tvRender();return}
+      if(b.dataset.tvo!==undefined){const o=x.opts[+b.dataset.tvo];if(o){b.disabled=true;try{await tvPay(x,o,'tay')}catch(er){toast(errMsg(er))}}}})}
+  const L=tvLog.filter(x=>x.tien).slice().reverse(),ch=L.filter(x=>x.st==='cho'),show=tvAll?L.slice(0,40):L.filter((x,i)=>x.st==='cho'||i<4).slice(0,8);
+  const t=x=>{const d=new Date(x.ts);return`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`};
+  const l0=L[0],sum=tvOnNow===false?'<span class="tvoff">Chưa bật quyền đọc thông báo</span>':l0?`Mới nhất: <b>+${esc(vnd(l0.tien))}</b> ${esc(t(l0))}${l0.st==='ok'&&l0.paid?' · ✓ '+esc(l0.paid.lab):l0.st==='cho'?' · chờ chọn đơn':''}`:tvOnNow?'✅ Đang bật · chưa có tiền vào':'';
+  c.classList.toggle('tvx',!tvOpen);
+  c.innerHTML=`<div class="qh"><button type="button" class="tvtg" id="tvTg" aria-expanded="${tvOpen}"><h2>💰 Tiền vào tự động${ch.length?` <span class="tag no">${ch.length} chưa khớp</span>`:''}</h2><span class="tvar">${tvOpen?'▴':'▾'}</span></button>${tvOpen?'<button type="button" class="qm" id="tvHelp" aria-expanded="false" aria-label="Hướng dẫn">?</button>':''}</div>
+  ${!tvOpen?(sum?`<p class="note tvsum">${sum}</p>`:''):`${tvOnNow===false?`<p class="note tvoff">Chưa bật. Bật quyền <b>Truy cập thông báo</b> để app đọc tin báo biến động số dư (Zalo, app ngân hàng) và tự tích “đã trả”.</p><div class="acts"><button type="button" class="btn cr" id="tvOn">Bật quyền đọc thông báo</button></div>`
+    :tvOnNow?`<p class="note">✅ Đang bật. Khách chuyển khoản theo mã QR trên hóa đơn là app tự tích “đã trả” đơn đó.</p>`:''}
+  <div class="why whyl" id="tvW" hidden><ol class="steps">
+    <li>Bấm <b>Bật quyền đọc thông báo</b> → chọn <b>Sổ bán cà phê</b> → bật lên → đồng ý.</li>
+    <li>Nếu nút bật bị mờ hoặc báo <b>“Cài đặt bị hạn chế”</b> (Android 13 trở lên): bấm <button type="button" class="lk" id="tvInfo">mở Thông tin ứng dụng</button> → nút <b>⋮</b> góc trên → <b>Cho phép cài đặt bị hạn chế</b>, rồi làm lại bước 1.</li>
+    <li>App chỉ đọc tin có <b>“+số tiền”</b> kiểu biến động số dư, các tin nhắn khác bỏ qua và không lưu.</li>
+    <li>Tin có mã hóa đơn (VD <b>HD2912QAP</b>) và đúng số tiền: app tự tích, kể cả nợ cũ in trên hóa đơn. Tin không có mã hoặc lệch tiền: app hiện ở đây để bro chọn đơn.</li>
+    <li>Tích nhầm thì bấm <b>Hoàn tác</b>.</li></ol></div>
+  ${show.length?`<ul class="tvl">${show.map(x=>`<li class="${x.st}"><div class="tvh"><b>+${esc(vnd(x.tien))}</b><small>${esc(t(x))}</small></div><div class="note tvn">${esc(x.nd||'')}</div>
+    ${x.st==='ok'?`<div class="tvr">✓ ${x.how==='auto'?'App tự tích':'Đã tích'} trả: <b>${esc(x.paid?x.paid.lab:'')}</b> <button type="button" class="lk" data-tv="${esc(x.id)}" data-tvu="1">Hoàn tác</button></div>`
+      :x.st==='bo'?`<div class="tvr note">Đã bỏ qua</div>`
+      :`<div class="tvr">${x.opts.length?'Chọn đơn khách vừa trả:':'Không tìm thấy đơn còn nợ đúng số tiền này.'}</div><div class="tvo">${x.opts.map((o,k)=>`<button type="button" class="sm" data-tv="${esc(x.id)}" data-tvo="${k}">${esc(o.lab)}</button>`).join('')}<button type="button" class="sm gh" data-tv="${esc(x.id)}" data-tvx="1">Bỏ qua</button></div>`}</li>`).join('')}</ul>`
+    :`<p class="note">Chưa có tin báo tiền vào nào.</p>`}
+  ${L.length>show.length||tvAll?`<button type="button" class="mo lk" id="tvMore">${tvAll?'Bớt ▴':'Xem tất cả ▾'}</button>`:''}`}`}
+if(TV){try{TV.on(()=>tvPull())}catch(e){}document.addEventListener('visibilitychange',()=>{if(!document.hidden){tvStat();tvPull()}});setTimeout(()=>{tvStat();tvPull()},1500);setInterval(()=>{if(!document.hidden)tvPull()},60000)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-hd]');if(a){const r=rows.find(y=>y.id===a.dataset.hd);if(r)hdFromRow(r);return}
   const b=e.target.closest('[data-lghd]');if(b){const x=lich.find(y=>y.id===b.dataset.lghd);if(x)hdFromLg(x)}});
 $('#odHd').onclick=()=>{if(!od)return;const L=od.lines.filter(l=>l.fix||num(l.q)>0);if(!L.length){$('#odE').textContent='Chọn ít nhất 1 món';return}

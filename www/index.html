@@ -503,6 +503,7 @@ details.cbd summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
 /* đăng nhập, hoạt động, gửi */
 .whoc{margin-left:10px;padding:2px 10px;border-radius:999px;border:1px solid #ffffff38;background:#ffffff14;color:#f3e9df;font:inherit;font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;cursor:pointer;vertical-align:1px}
 body.guest #tabs,body.guest #p-tong-quan .ph.sp,body.guest #nhB,body.guest #nhP,body.guest #tvCard{display:none!important}.whoc.gin{background:var(--crema);color:#2a1810;border-color:var(--crema);font-weight:700}
+.bkall{display:flex;gap:8px;align-items:flex-start;background:#fff6e6;border:1px solid var(--crema);border-radius:12px;padding:10px;margin:8px 0}.bkall input{margin-top:4px;flex:none}
 .bkbt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.bkbt .btn{min-height:52px;font-size:17px}.rsp{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}#multi:has(#appUrl:not([hidden])){display:none}
 .lgn{position:fixed;inset:0;z-index:60;background:radial-gradient(130% 120% at 0% 0%,#6e1a2a 0%,#45191a 38%,#2a1810 72%);display:grid;place-items:center;padding:20px;overflow:auto}
 .lgf{width:min(380px,100%);background:var(--bg);color:var(--ink);border-radius:22px;padding:26px 22px;display:grid;gap:12px;box-shadow:0 20px 60px #0007}
@@ -2840,8 +2841,10 @@ function bkPreview(d,src){
   const nb=d.banggia&&Array.isArray(d.banggia.sp)?cleanBg(d.banggia):null,at=Date.parse(d.createdAt);
   const lgAll=Array.isArray(d.lichgiao)?d.lichgiao.map(cleanLg).filter(Boolean):[],haveL=new Set(lich.map(x=>x.id)),missL=lgAll.filter(x=>!haveL.has(x.id));
   const mp=nb?bgMiss(bg,nb):null,mpN=mp?mp.sp.length+mp.chai.length:0;
-  bkData={miss,nb,missL,mp};
+  const loc=!cloud&&!store&&!lgStore,newest=rows.reduce((m,r)=>Math.max(m,+r.ts||0),0),fNew=isFinite(at)&&at>newest;
+  bkData={miss,nb,missL,mp,list,lgAll};
   $('#bkPrev').innerHTML=`<p>${esc(src)}${isFinite(at)?' lúc '+esc(fmtDT(at)):''}: <b>${list.length}</b> giao dịch, trong đó <b>${miss.length}</b> giao dịch chưa có trong app.`+(lgAll.length?` Có <b>${lgAll.length}</b> lịch giao, <b>${missL.length}</b> lịch chưa có.`:'')+`</p>`
+    +(loc?`<label class="chk bkall"><input type="checkbox" id="bkAll"${fNew?' checked':''}> <span><b>Thay toàn bộ dữ liệu trong app bằng file này</b> (${list.length} giao dịch, ${lgAll.length} lịch giao${nb?', bảng giá':''}). Dùng khi chuyển dữ liệu mới nhất từ link Claude sang app. Dữ liệu đang có trong app (${rows.length} giao dịch, ${lich.length} lịch giao) sẽ được thay hết.</span></label>`:'')
     +(mpN?`<label class="chk"><input type="checkbox" id="bkPm" checked> Thêm ${mpN} sản phẩm bảng giá đang thiếu: ${esc([...mp.sp,...mp.chai].map(x=>x.ten).join(', '))}</label>`:'')
     +(nb?`<label class="chk"><input type="checkbox" id="bkPg"> Thay toàn bộ bảng giá hiện tại bằng bảng giá trong bản sao lưu (${nb.sp.length} loại túi, ${nb.chai.length} sản phẩm chai)</label>`:'')
     +`<div class="acts"><button type="button" class="btn cr" id="bkGo">Khôi phục</button><button type="button" class="btn gh" id="bkCancel">Huỷ</button></div>`;
@@ -2852,6 +2855,12 @@ $('#bkPrev').onclick=async e=>{
   if(id==='bkCancel'){bkData=null;$('#bkPrev').innerHTML='';return}
   if(id!=='bkGo'||!bkData)return;
   if(cloud&&!store){$('#bkProg').textContent='Cần có mạng để khôi phục. Khi có mạng, tải lại trang rồi thử lại.';return}
+  if($('#bkAll')?.checked&&!cloud&&!store&&!lgStore){const{list,lgAll,nb}=bkData,oR=rows,oL=lich,oB=bg;
+    if(!confirm(`Thay toàn bộ dữ liệu trong app bằng file: ${list.length} giao dịch, ${lgAll.length} lịch giao${nb?' và bảng giá':''}?`))return;
+    rows=list.slice();saveLocal();lich=lgAll.slice();saveLgLocal();if(nb){try{await savePrices(nb)}catch(er){}}
+    bkData=null;$('#bkPrev').innerHTML='';render();
+    $('#bkProg').textContent=`Đã thay dữ liệu: ${rows.length} giao dịch, ${lich.length} lịch giao${nb?' và bảng giá':''}.`;
+    toast(`Đã chuyển xong ${rows.length} giao dịch, ${lich.length} lịch giao vào app`,()=>{rows=oR;saveLocal();lich=oL;saveLgLocal();savePrices(oB).catch(()=>{});render();toast('Đã hoàn tác, dữ liệu cũ trở lại')});return}
   const{miss,nb,missL,mp}=bkData,usePg=!!$('#bkPg')?.checked,useMp=!usePg&&!!$('#bkPm')?.checked&&mp&&(mp.sp.length+mp.chai.length)>0;
   if(!miss.length&&!missL.length&&!usePg&&!useMp){$('#bkProg').textContent='Không có gì cần khôi phục: mọi giao dịch và lịch giao trong file đều đã có.';return}
   e.target.disabled=true;let ok=0,fail=0;

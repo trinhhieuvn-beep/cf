@@ -41,10 +41,17 @@ s = s[:a] + '''<div class="card bk" id="multi">
     <div class="why whyl" id="wApp" hidden><p>Dữ liệu không tự đồng bộ với link Claude hay máy khác.</p>
     <ol class="steps">
       <li><b>Chuyển dữ liệu từ link Claude sang:</b> trên link Claude vào Sao lưu → Tải file sao lưu, gửi file sang điện thoại (Zalo, Drive...), rồi ở app này bấm "Chọn file sao lưu".</li>
-      <li><b>Nhắc giao hàng:</b> app tự báo lúc 6h, 7h sáng và 8h tối nếu có đơn. Ngoài ra mỗi đơn có <b>báo thức (chuông báo thức) trước giờ hẹn giao 12 tiếng</b>; đơn không ghi giờ thì tính là giao lúc 7h sáng, nên báo lúc 7h tối hôm trước. Cho phép thông báo và quyền "Báo thức và lời nhắc" khi app hỏi.</li>
+      <li><b>Nhắc giao hàng:</b> app tự báo lúc 6h, 7h sáng và 8h tối nếu có đơn. Ngoài ra mỗi đơn có <b>báo thức trước giờ hẹn giao 12 tiếng</b>: điện thoại kêu chuông báo thức liên tục, bật sáng màn hình và hiện danh sách đơn cần giao, cho tới khi bấm <b>Tắt</b> hoặc <b>Báo lại 10 phút</b>. Đơn không ghi giờ thì tính là giao lúc 7h sáng, nên báo lúc 7h tối hôm trước. Cho phép thông báo, quyền "Báo thức và lời nhắc" và "Hiện thông báo toàn màn hình" khi app hỏi.</li>
       <li><b>Cập nhật app:</b> cài file APK mới đè lên bản cũ, dữ liệu vẫn giữ nguyên. Đừng gỡ app trước khi cài.</li>
     </ol></div>
+    <div class="acts"><button type="button" class="btn gh" id="btThu">⏰ Thử báo thức (kêu sau 5 giây)</button></div>
+    <p class="note" id="btMsg"></p>
     <input id="appUrl" hidden><button id="cpUrl" hidden></button><button id="inst" hidden></button>
   </div>''' + s[b:]
+rep('</body>', '''<script>
+(function(){var b=document.getElementById('btThu'),m=document.getElementById('btMsg');if(!b)return;
+b.onclick=async function(){m.textContent='';try{var r=await window.NATIVE.bt.thu();m.textContent='Đã đặt. Tắt màn hình chờ 5 giây để xem báo thức.'+(r&&r.full===false?' Máy chưa cho hiện toàn màn hình nên báo thức chỉ hiện ở thanh thông báo.':'')+(r&&r.exact===false?' Chưa bật quyền "Báo thức và lời nhắc" nên có thể báo trễ.':'')}catch(e){m.textContent=(e&&e.message)||'Không đặt được báo thức.'}}})();
+</script>
+</body>''', first=True)
 (root / 'www' / 'index.html').write_text(s, encoding='utf-8')
 print('Đã tạo www/index.html')

@@ -7,7 +7,7 @@ GitHub sẽ tự build ra file APK mỗi khi bạn tải code lên.
 
 - Dữ liệu lưu **trong điện thoại**, không đồng bộ với link Claude hay máy khác.
 - Có **thông báo nhắc giao hàng** lúc 6h, 7h sáng và 8h tối. Thông báo vẫn hiện khi đang dùng app khác.
-- Có **báo thức trước giờ hẹn giao 12 tiếng** cho từng đơn (kêu chuông báo thức). Đơn không ghi giờ thì tính là giao lúc 7h sáng, nên báo lúc 7h tối hôm trước.
+- Có **báo thức trước giờ hẹn giao 12 tiếng** cho từng đơn: kêu chuông báo thức liên tục, bật màn hình và hiện danh sách đơn cần giao, tới khi bấm Tắt hoặc Báo lại 10 phút. Đơn không ghi giờ thì tính là giao lúc 7h sáng, nên báo lúc 7h tối hôm trước.
 - Xuất Excel, file sao lưu và file lịch qua bảng **Chia sẻ** của điện thoại (lưu vào Drive, gửi Zalo…).
 - **Gỡ app là mất dữ liệu.** Muốn cập nhật thì cài bản mới đè lên bản cũ, dữ liệu vẫn còn.
 

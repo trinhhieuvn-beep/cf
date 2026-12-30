@@ -85,10 +85,11 @@
     return out;
   }
   // báo thức 12 tiếng trước giờ hẹn giao; đơn không ghi giờ thì coi như giao lúc 07:00
+  var TP = P.TienVao || (typeof C.registerPlugin === 'function' ? C.registerPlugin('TienVao') : null);
+  var dong = function (y) { return '• ' + (y.gio || 'Trong ngày') + ' · ' + y.ten + (y.noidung ? ' – ' + y.noidung : '') + (y.diachi ? ' · ' + y.diachi : '') + (y.sdt ? ' · ' + y.sdt : ''); };
   function buildBT() {
-    var now = Date.now(), end = now + 15 * 864e5, g = {};
-    lich.forEach(function (x) {
-      if (!x || x.xong || !/^\d{4}-\d{2}-\d{2}$/.test(x.ngay)) return;
+    var now = Date.now(), end = now + 15 * 864e5, g = {}, open = lich.filter(function (x) { return x && !x.xong && /^\d{4}-\d{2}-\d{2}$/.test(x.ngay); });
+    open.forEach(function (x) {
       var gio = /^\d{1,2}:\d{2}$/.test(x.gio || '') ? x.gio : BT_GIO, hm = gio.split(':');
       var t = new Date(x.ngay + 'T00:00'); t.setHours(+hm[0], +hm[1], 0, 0);
       var at = t.getTime() - BT_H * 36e5;
@@ -98,17 +99,47 @@
     return Object.keys(g).map(Number).sort().slice(0, 60).map(function (at, k) {
       var xs = g[at].sort(byWhen), x = xs[0], d = new Date(at + BT_H * 36e5);
       var when = x.gio ? 'lúc ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' ' + lab(x.ngay) : 'ngày ' + lab(x.ngay);
-      var lines = xs.map(function (y) { return '• ' + (y.gio || 'Trong ngày') + ' · ' + y.ten + (y.noidung ? ' – ' + y.noidung : '') + (y.diachi ? ' · ' + y.diachi : ''); });
-      return { id: 2000 + k, title: '⏰ Còn 12 tiếng: giao ' + (xs.length > 1 ? xs.length + ' đơn' : x.ten) + ' ' + when,
-        body: lines.slice(0, 2).join('\n') + (lines.length > 2 ? '\n…' : ''), largeBody: lines.join('\n'),
-        channelId: btCh ? BT : CH, schedule: { at: new Date(at), allowWhileIdle: true }, extra: { go: 'lich-giao' } };
+      var other = open.filter(function (y) { return y.ngay === x.ngay && xs.indexOf(y) < 0; }).sort(byWhen);
+      var lines = ['Cần giao ' + when + ':'].concat(xs.map(dong));
+      if (other.length) lines = lines.concat(['Cũng giao ' + lab(x.ngay) + ':']).concat(other.map(dong));
+      return { id: 2000 + k, at: at, title: '⏰ Còn 12 tiếng: giao ' + (xs.length > 1 ? xs.length + ' đơn' : x.ten) + ' ' + when, lines: lines };
+    });
+  }
+  var askedFull = function () { try { return !!localStorage.getItem('caphe-fsi-asked'); } catch (e) { return true; } };
+  async function checkFull(r) {
+    if (!r || r.full !== false || askedFull()) return;
+    try { localStorage.setItem('caphe-fsi-asked', '1'); } catch (e) {}
+    if (confirm('Để báo thức giao hàng bật sáng màn hình và hiện danh sách đơn (cả khi đang khoá máy), hãy cho app quyền "Hiện thông báo toàn màn hình". Mở cài đặt ngay?')) {
+      try { await TP.moQuyenBaoThuc({ loai: 'full' }); } catch (e) {}
+    }
+  }
+  async function planBT() {
+    var items = buildBT();
+    if (TP && TP.datBaoThuc) {
+      try { var r = await TP.datBaoThuc({ items: items }); checkFull(r); return []; } catch (e) {}
+    }
+    // bản cũ không có báo thức riêng: dùng thông báo thường
+    await ensureBT();
+    return items.map(function (o) {
+      return { id: o.id, title: o.title, body: o.lines.slice(1, 3).join('\n') + (o.lines.length > 3 ? '\n…' : ''), largeBody: o.lines.join('\n'),
+        channelId: btCh ? BT : CH, schedule: { at: new Date(o.at), allowWhileIdle: true }, extra: { go: 'lich-giao' } };
     });
   }
   async function ensureBT() {
     if (btCh) return;
-    var TP = P.TienVao || (typeof C.registerPlugin === 'function' ? C.registerPlugin('TienVao') : null);
     try { if (TP && TP.baoThuc) { await TP.baoThuc(); btCh = true; return; } } catch (e) {}
     try { await LN.createChannel({ id: BT, name: 'Báo thức giao hàng (trước 12 tiếng)', importance: 5, visibility: 1, vibration: true }); btCh = true; } catch (e) {}
+  }
+  // nút "Thử báo thức": kêu sau 5 giây với các đơn sắp giao
+  async function thuBT() {
+    if (!TP || !TP.thuBaoThuc) throw Object.assign(new Error('Bản app này chưa có báo thức. Cài bản APK mới.'), { code: 'host_unavailable' });
+    if (LN) await ensurePerm();
+    var open = lich.filter(function (x) { return x && !x.xong && /^\d{4}-\d{2}-\d{2}$/.test(x.ngay); }).sort(byWhen).slice(0, 12);
+    var it = { title: '⏰ Thử báo thức: ' + (open.length ? open.length + ' đơn sắp giao' : 'chưa có đơn nào'), lines: ['Đơn sắp giao:'].concat(open.length ? open.map(function (y) { return '• ' + lab(y.ngay) + ' · ' + dong(y).slice(2); }) : ['• Chưa có đơn nào.']) };
+    var r = await TP.thuBaoThuc({ item: it, sec: 5 });
+    try { localStorage.removeItem('caphe-fsi-asked'); } catch (e) {}
+    await checkFull(r);
+    return r;
   }
   async function apply() {
     if (!LN || !(await ensurePerm())) return;
@@ -117,8 +148,7 @@
       var ids = (p.notifications || []).map(function (n) { return { id: Number(n.id) }; }).filter(function (n) { return n.id >= 1000 && n.id < 3000; });
       if (ids.length) await LN.cancel({ notifications: ids });
     } catch (e) {}
-    await ensureBT();
-    var list = build().concat(buildBT());
+    var list = build().concat(await planBT());
     if (list.length) await LN.schedule({ notifications: list });
   }
   if (LN) {
@@ -138,6 +168,7 @@
 
   window.NATIVE = {
     tv: tv,
+    bt: { thu: thuBT },
     dl: dl,
     plan: function (l) { lich = (l || []).slice(); clearTimeout(tmr); tmr = setTimeout(function () { apply().catch(function () {}); }, 1500); }
   };

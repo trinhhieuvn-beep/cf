@@ -19,32 +19,58 @@ public class TienVaoPlugin extends Plugin {
     @Override
     public void load() {
         inst = this;
-        try { baoThucChannel(); } catch (Exception ignored) {}
-    }
-
-    /** Kênh thông báo "Báo thức giao hàng": kêu bằng chuông báo thức, rung dài, hiện cả trên màn hình khoá. */
-    private void baoThucChannel() {
-        if (android.os.Build.VERSION.SDK_INT < 26) return;
-        android.app.NotificationManager nm = getContext().getSystemService(android.app.NotificationManager.class);
-        if (nm == null || nm.getNotificationChannel("bao-thuc") != null) return;
-        android.app.NotificationChannel ch = new android.app.NotificationChannel("bao-thuc", "Báo thức giao hàng (trước 12 tiếng)", android.app.NotificationManager.IMPORTANCE_HIGH);
-        ch.setDescription("Kêu chuông báo thức 12 tiếng trước giờ hẹn giao");
-        android.net.Uri u = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_ALARM);
-        if (u == null) u = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION);
-        ch.setSound(u, new android.media.AudioAttributes.Builder()
-            .setUsage(android.media.AudioAttributes.USAGE_ALARM)
-            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
-        ch.enableVibration(true);
-        ch.setVibrationPattern(new long[] {0, 900, 500, 900, 500, 900, 500, 900});
-        ch.enableLights(true);
-        ch.setLockscreenVisibility(android.app.Notification.VISIBILITY_PUBLIC);
-        ch.setBypassDnd(true);
-        nm.createNotificationChannel(ch);
+        try { BaoThuc.channel(getContext()); } catch (Exception ignored) {}
     }
 
     @PluginMethod
     public void baoThuc(PluginCall call) {
-        try { baoThucChannel(); call.resolve(); } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
+        try { BaoThuc.channel(getContext()); call.resolve(); } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
+    }
+
+    /** App gửi danh sách báo thức: [{id, at, title, lines:[...]}]. */
+    @PluginMethod
+    public void datBaoThuc(PluginCall call) {
+        try {
+            JSArray a = call.getArray("items");
+            BaoThuc.channel(getContext());
+            BaoThuc.set(getContext(), a != null ? new JSONArray(a.toString()) : new JSONArray());
+            call.resolve(quyen());
+        } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
+    }
+
+    @PluginMethod
+    public void thuBaoThuc(PluginCall call) {
+        try {
+            JSObject o = call.getObject("item");
+            BaoThuc.channel(getContext());
+            BaoThuc.test(getContext(), o != null ? new JSONObject(o.toString()) : new JSONObject(), call.getInt("sec", 5));
+            call.resolve(quyen());
+        } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
+    }
+
+    private JSObject quyen() {
+        JSObject r = new JSObject();
+        r.put("exact", BaoThuc.exactOk(getContext()));
+        r.put("full", BaoThuc.fullOk(getContext()));
+        return r;
+    }
+
+    @PluginMethod
+    public void quyenBaoThuc(PluginCall call) { call.resolve(quyen()); }
+
+    /** Mở cài đặt quyền: loai = "full" (hiện toàn màn hình) hoặc "exact" (báo thức và lời nhắc). */
+    @PluginMethod
+    public void moQuyenBaoThuc(PluginCall call) {
+        String loai = call.getString("loai", "full");
+        String act = "full".equals(loai) ? (android.os.Build.VERSION.SDK_INT >= 34 ? Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT : null)
+            : (android.os.Build.VERSION.SDK_INT >= 31 ? Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM : null);
+        try {
+            Intent i = act != null ? new Intent(act, android.net.Uri.parse("package:" + getContext().getPackageName()))
+                : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getContext().getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) { call.reject("Không mở được cài đặt: " + e.getMessage()); }
     }
 
     static void emit(JSONObject o) {

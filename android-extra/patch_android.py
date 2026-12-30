@@ -76,3 +76,29 @@ if 'TienVaoService' not in s:
     </application>''')
     mf.write_text(s)
 print('Đã thêm phần tự tích tiền vào')
+
+# ----- báo thức giao hàng kiểu đồng hồ báo thức (kêu liên tục, hiện danh sách đơn trên màn hình khoá) -----
+s = mf.read_text()
+if 'BaoThucActivity' not in s:
+    perms = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % x for x in
+                    ('USE_FULL_SCREEN_INTENT', 'USE_EXACT_ALARM', 'SCHEDULE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'WAKE_LOCK', 'VIBRATE', 'POST_NOTIFICATIONS'))
+    rep('    <application', perms + '    <application')
+    rep('    </application>', '''        <activity
+            android:name=".BaoThucActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="vn.sobancaphe.app.baothuc"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+        <receiver android:name=".BaoThucReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>''')
+    mf.write_text(s)
+print('Đã thêm báo thức giao hàng')

@@ -3060,11 +3060,7 @@ ${cbAct.length?`<h2>Combo chai đang giao</h2>${tb(['Khách hàng','<span class=
 ${bg.chai.length?`<h2>Bảng giá cà phê chai</h2>${tb(['Sản phẩm','<span class="r">Giá / chai</span>'],bg.chai.map(p=>`<tr><td>${esc(p.ten)}</td><td class="r"><b>${esc(vnd(p.gia))}</b></td></tr>`).join(''))}`:''}
 <h2>${esc(mLabel(m))}</h2><div class="kpi"><div>Doanh thu<b>${esc(vnd(t.ban))}</b></div><div>Tiền lãi bán hàng<b>${esc(vnd(t.lg))}</b></div><div>Lãi còn lại<b>${esc(vnd(t.lsc))}</b></div><div>Đã bán<b>${esc([t.kg?fN(t.kg)+' kg':'',t.chai?fN(t.chai)+' chai':''].filter(Boolean).join(' + ')||'0')}</b></div></div>
 <h2>Đơn bán 30 ngày gần đây</h2>${recent.length?tb(['Ngày','Khách · sản phẩm','<span class="r">Tiền</span>'],recent.map(r=>`<tr><td class="n">${esc(dmy(r.ngay))}</td><td>${esc(r.ten)}<br><span class="mute">${esc([r.sp,qtyStr(r)].filter(Boolean).join(' · '))}</span></td><td class="r">${esc(vnd(r.tien))}${r.daThu?'':'<br><span style="color:#b3261e">Còn nợ</span>'}</td></tr>`).join('')):'<p class="mute">Chưa có đơn nào trong 30 ngày qua.</p>'}
-</main><script>
-(function(){var b=document.getElementById('btThu'),m=document.getElementById('btMsg');if(!b)return;
-b.onclick=async function(){m.textContent='';try{var r=await window.NATIVE.bt.thu();m.textContent='Đã đặt. Tắt màn hình chờ 5 giây để xem báo thức.'+(r&&r.full===false?' Máy chưa cho hiện toàn màn hình nên báo thức chỉ hiện ở thanh thông báo.':'')+(r&&r.exact===false?' Chưa bật quyền "Báo thức và lời nhắc" nên có thể báo trễ.':'')}catch(e){m.textContent=(e&&e.message)||'Không đặt được báo thức.'}}})();
-</script>
-</body></html>`;
+</main></body></html>`;
 }
 async function snapSave(){
   if(!dl){toast('Mở trang này trên claude.ai để tải bản xem offline');return}
@@ -3228,4 +3224,8 @@ lgReset();setMode('tui',true);route(location.hash.slice(1));
   scan(document);new MutationObserver(M=>{for(const m of M)for(const n of m.addedNodes)if(n.nodeType===1)scan(n)}).observe(document.body,{childList:true,subtree:true})})();
 </script>
 <script src="xlsx.full.min.js"></script>
+<script>
+(function(){var b=document.getElementById('btThu'),m=document.getElementById('btMsg');if(!b)return;
+b.onclick=async function(){m.textContent='';try{var r=await window.NATIVE.bt.thu();m.textContent='Đã đặt. Tắt màn hình chờ 5 giây để xem báo thức.'+(r&&r.full===false?' Máy chưa cho hiện toàn màn hình nên báo thức chỉ hiện ở thanh thông báo.':'')+(r&&r.exact===false?' Chưa bật quyền "Báo thức và lời nhắc" nên có thể báo trễ.':'')}catch(e){m.textContent=(e&&e.message)||'Không đặt được báo thức.'}}})();
+</script>
 </body></html>

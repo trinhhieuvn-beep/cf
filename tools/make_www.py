@@ -48,10 +48,11 @@ s = s[:a] + '''<div class="card bk" id="multi">
     <p class="note" id="btMsg"></p>
     <input id="appUrl" hidden><button id="cpUrl" hidden></button><button id="inst" hidden></button>
   </div>''' + s[b:]
-rep('</body>', '''<script>
+_i = s.rindex('</body>')
+s = s[:_i] + '''<script>
 (function(){var b=document.getElementById('btThu'),m=document.getElementById('btMsg');if(!b)return;
 b.onclick=async function(){m.textContent='';try{var r=await window.NATIVE.bt.thu();m.textContent='Đã đặt. Tắt màn hình chờ 5 giây để xem báo thức.'+(r&&r.full===false?' Máy chưa cho hiện toàn màn hình nên báo thức chỉ hiện ở thanh thông báo.':'')+(r&&r.exact===false?' Chưa bật quyền "Báo thức và lời nhắc" nên có thể báo trễ.':'')}catch(e){m.textContent=(e&&e.message)||'Không đặt được báo thức.'}}})();
 </script>
-</body>''', first=True)
+''' + s[_i:]
 (root / 'www' / 'index.html').write_text(s, encoding='utf-8')
 print('Đã tạo www/index.html')

@@ -17,11 +17,23 @@
   // ----- lưu file -----
   function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
   var dl = {
+    quiet: true,
     save: async function (o) {
       if (!FS || !SH) { var e = new Error('no plugin'); e.code = 'host_unavailable'; throw e; }
       var name = String(o.filename || 'file').replace(/[^\w.\-]+/g, '_'), data = o.data, opts = { path: name, directory: 'CACHE' };
       if (typeof data === 'string') { opts.data = data; opts.encoding = 'utf8'; }
       else { var u8 = data instanceof Uint8Array ? data : data instanceof ArrayBuffer ? new Uint8Array(data) : new Uint8Array(data.buffer || data); opts.data = b64(u8); }
+      if (o.quiet) {
+        try {
+          await FS.writeFile(Object.assign({}, opts, { path: 'SoBanCaPhe/' + name, directory: 'DOCUMENTS', recursive: true }));
+          return { status: 'saved', where: 'Tài liệu (Documents) › SoBanCaPhe' };
+        } catch (er) {
+          try {
+            await FS.writeFile(Object.assign({}, opts, { path: 'SoBanCaPhe/' + name, directory: 'EXTERNAL', recursive: true }));
+            return { status: 'saved', where: 'Android › data › vn.sobancaphe.app › files › SoBanCaPhe' };
+          } catch (er2) {}
+        }
+      }
       var r = await FS.writeFile(opts);
       try { await SH.share({ title: o.filename, files: [r.uri], dialogTitle: 'Lưu hoặc gửi file' }); }
       catch (er) { if (/cancel/i.test(String(er && er.message))) return { status: 'declined' }; throw er; }
@@ -30,7 +42,16 @@
   };
 
   // ----- thông báo nhắc giao -----
-  var lich = [], tmr = 0, perm = null, CH = 'giao-hang', BT = 'bao-thuc', BT_H = 12, BT_GIO = '07:00', btCh = false;
+  var lich = [], tmr = 0, perm = null, CH = 'giao-hang', BT = 'bao-thuc', BT_GIO = '07:00', btCh = false, LBT = 'caphe-baothuc-cd';
+  var CD0 = { truoc: 12, onTruoc: true, sang: '06:00', onSang: true };
+  function cd() {
+    var o = {}; try { o = JSON.parse(localStorage.getItem(LBT)) || {}; } catch (e) {}
+    var r = Object.assign({}, CD0, o);
+    r.truoc = Math.min(48, Math.max(1, Math.round(+r.truoc) || 12));
+    if (!/^\d{2}:\d{2}$/.test(r.sang)) r.sang = '06:00';
+    r.onTruoc = r.onTruoc !== false; r.onSang = r.onSang !== false;
+    return r;
+  }
   async function ensurePerm() {
     if (perm !== null) return perm;
     try {
@@ -62,7 +83,9 @@
       var due = open.filter(function (x) { return x.ngay <= D; }).sort(byWhen);
       var tod = due.filter(function (x) { return x.ngay === D; }), od = due.length - tod.length;
       var tom = open.filter(function (x) { return x.ngay === D1; }).sort(byWhen);
+      var noSang = cd().onSang;
       [6, 7, 20].forEach(function (h, k) {
+        if (h === 6 && noSang) return; // đã có báo thức buổi sáng
         var at = new Date(d); at.setHours(h, 0, 0, 0);
         if (at.getTime() <= now + 30000) return;
         var title, lines;
@@ -87,7 +110,23 @@
   // báo thức 12 tiếng trước giờ hẹn giao; đơn không ghi giờ thì coi như giao lúc 07:00
   var TP = P.TienVao || (typeof C.registerPlugin === 'function' ? C.registerPlugin('TienVao') : null);
   var dong = function (y) { return '• ' + (y.gio || 'Trong ngày') + ' · ' + y.ten + (y.noidung ? ' – ' + y.noidung : '') + (y.diachi ? ' · ' + y.diachi : '') + (y.sdt ? ' · ' + y.sdt : ''); };
+  function buildSang() {
+    var c = cd(); if (!c.onSang) return [];
+    var out = [], now = Date.now(), hm = c.sang.split(':'), open = lich.filter(function (x) { return x && !x.xong && /^\d{4}-\d{2}-\d{2}$/.test(x.ngay); });
+    for (var i = 0; i < 8; i++) {
+      var d = new Date(); d.setHours(+hm[0], +hm[1], 0, 0); d.setDate(d.getDate() + i);
+      if (d.getTime() <= now + 30000) continue;
+      var D = ymd(d), tod = open.filter(function (x) { return x.ngay === D; }).sort(byWhen), od = open.filter(function (x) { return x.ngay < D; }).sort(byWhen);
+      if (!tod.length && !od.length) continue;
+      var lines = [];
+      if (tod.length) lines = lines.concat(['Hôm nay (' + lab(D) + ') cần giao:']).concat(tod.map(dong));
+      if (od.length) lines = lines.concat(['Quá hạn chưa giao:']).concat(od.map(function (y) { return '• ' + lab(y.ngay) + ' · ' + dong(y).slice(2); }));
+      out.push({ id: 2100 + i, at: d.getTime(), title: tod.length ? '☕ ' + c.sang + ' · Hôm nay cần giao ' + tod.length + ' đơn' + (od.length ? ' + ' + od.length + ' quá hạn' : '') : '⚠️ ' + c.sang + ' · Còn ' + od.length + ' đơn quá hạn chưa giao', lines: lines });
+    }
+    return out;
+  }
   function buildBT() {
+    var c = cd(), BT_H = c.truoc; if (!c.onTruoc) return [];
     var now = Date.now(), end = now + 15 * 864e5, g = {}, open = lich.filter(function (x) { return x && !x.xong && /^\d{4}-\d{2}-\d{2}$/.test(x.ngay); });
     open.forEach(function (x) {
       var gio = /^\d{1,2}:\d{2}$/.test(x.gio || '') ? x.gio : BT_GIO, hm = gio.split(':');
@@ -102,7 +141,7 @@
       var other = open.filter(function (y) { return y.ngay === x.ngay && xs.indexOf(y) < 0; }).sort(byWhen);
       var lines = ['Cần giao ' + when + ':'].concat(xs.map(dong));
       if (other.length) lines = lines.concat(['Cũng giao ' + lab(x.ngay) + ':']).concat(other.map(dong));
-      return { id: 2000 + k, at: at, title: '⏰ Còn 12 tiếng: giao ' + (xs.length > 1 ? xs.length + ' đơn' : x.ten) + ' ' + when, lines: lines };
+      return { id: 2000 + k, at: at, title: '⏰ Còn ' + BT_H + ' tiếng: giao ' + (xs.length > 1 ? xs.length + ' đơn' : x.ten) + ' ' + when, lines: lines };
     });
   }
   var askedFull = function () { try { return !!localStorage.getItem('caphe-fsi-asked'); } catch (e) { return true; } };
@@ -114,7 +153,7 @@
     }
   }
   async function planBT() {
-    var items = buildBT();
+    var items = buildBT().concat(buildSang());
     if (TP && TP.datBaoThuc) {
       try { var r = await TP.datBaoThuc({ items: items }); checkFull(r); return []; } catch (e) {}
     }
@@ -168,7 +207,11 @@
 
   window.NATIVE = {
     tv: tv,
-    bt: { thu: thuBT },
+    bt: {
+      thu: thuBT,
+      get: cd,
+      set: function (o) { try { localStorage.setItem(LBT, JSON.stringify(Object.assign(cd(), o || {}))); } catch (e) {} clearTimeout(tmr); return apply(); }
+    },
     dl: dl,
     plan: function (l) { lich = (l || []).slice(); clearTimeout(tmr); tmr = setTimeout(function () { apply().catch(function () {}); }, 1500); }
   };

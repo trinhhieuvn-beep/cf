@@ -2811,17 +2811,18 @@ function renderBk(){
   $('#bkWarn').hidden=!(rows.length&&(!lastBk||Date.now()-lastBk>30*864e5));renderAuto();
   {let a=0;try{a=+localStorage.getItem(LOFF)||0}catch(e){}$('#offInfo').textContent=a?`Máy này tải bản xem offline lần gần nhất lúc ${fmtDT(a)}.`:'Máy này chưa tải bản xem offline lần nào.'}
 }
-async function bkFile(auto){
+async function bkFile(auto,quiet){
   if(!dl){if(!auto)toast('Mở trang này trên claude.ai để tải file sao lưu');return}
   const data=JSON.stringify({app:'so-ban-ca-phe',version:1,createdAt:new Date().toISOString(),banggia:bg,rows,lichgiao:lich});
-  try{const r=await dl.save({filename:`so-ban-ca-phe-saoluu-${tdy()}.json`,data});
-    if(r.status==='saved'){toast(auto?'Đã tự lưu file sao lưu hôm nay vào máy (thư mục Tải về)':'Đã tải file sao lưu');lastBk=Date.now();renderBk();try{if(metaRef)await metaRef.set({at:lastBk,count:rows.length});else localStorage.setItem(LK,String(lastBk))}catch(e){}}}
+  const q=(auto||quiet)&&dl.quiet;
+  try{const r=await dl.save({filename:`so-ban-ca-phe-saoluu-${tdy()}.json`,data,...(q?{quiet:true}:{})});
+    if(r.status==='saved'){bkWhere=r.where||'';if(!quiet)toast(r.where?`Đã ${auto?'tự ':''}lưu file sao lưu vào máy: ${r.where}`:auto?'Đã tự lưu file sao lưu hôm nay vào máy (thư mục Tải về)':'Đã tải file sao lưu');lastBk=Date.now();renderBk();try{if(metaRef)await metaRef.set({at:lastBk,count:rows.length});else localStorage.setItem(LK,String(lastBk))}catch(e){}}}
   catch(e){if(e.code==='declined')return;if(auto){toast('Lưu file sao lưu hôm nay vào máy?',()=>bkFile(false),'Lưu file');return}
     toast(e.code==='host_unavailable'?'Ứng dụng này không lưu được file, hãy mở bằng trình duyệt':e.code==='rate_limited'?'Đang có hộp thoại tải về, thử lại sau':'Không tải được file sao lưu')}
 }
 $('#bkSave').onclick=()=>bkFile(false);
 // tự lưu file vào máy: lần đầu mở app mỗi ngày (mỗi máy 1 lần/ngày)
-const LFB='caphe-filebk',LFBON='caphe-filebk-on';
+const LFB='caphe-filebk',LFBON='caphe-filebk-on';let bkWhere='';
 const fbOn=()=>{try{return localStorage.getItem(LFBON)!=='0'}catch(e){return true}};
 $('#bkAuto').checked=fbOn();
 $('#bkAuto').onchange=()=>{try{localStorage.setItem(LFBON,$('#bkAuto').checked?'1':'0')}catch(e){}toast($('#bkAuto').checked?'Đã bật: mỗi ngày lần đầu mở app sẽ tự lưu file vào máy':'Đã tắt tự lưu file vào máy')};
@@ -2946,7 +2947,7 @@ $('#auNow').onclick=async()=>{
   const ok=await doAuto();b.disabled=false;b.textContent='Sao lưu ngay';
   toast(ok?`Đã sao lưu ${rows.length} giao dịch lúc ${fmtDT(Date.now()).slice(11)}`:(auErr||'Chưa sao lưu được, thử lại sau'));
 };
-$('#bkUp').onclick=async()=>{const b=$('#bkUp');if(b.disabled)return;b.disabled=true;b.textContent='Đang sao lưu…';try{await $('#auNow').onclick()}finally{b.disabled=false;b.textContent='⬆ Backup'}};
+$('#bkUp').onclick=async()=>{const b=$('#bkUp');if(b.disabled)return;b.disabled=true;b.textContent='Đang sao lưu…';try{if(dl&&dl.quiet&&!cloud){if(!rows.length&&!lich.length){toast('Chưa có dữ liệu để sao lưu');return}const ok=await doAuto();bkWhere='';await bkFile(false,true);toast((ok?`Đã sao lưu ${rows.length} giao dịch lúc ${fmtDT(Date.now()).slice(11)}`:(auErr||'Chưa sao lưu được'))+(bkWhere?` · file ở ${bkWhere}`:''))}else await $('#auNow').onclick()}finally{b.disabled=false;b.textContent='⬆ Backup'}};
 $('#bkRs').onclick=()=>{const P=$('#rsP'),on=P.hidden;P.hidden=!on;$('#bkRs').setAttribute('aria-expanded',on);if(on){renderAuto();P.scrollIntoView({block:'nearest'})}};
 $('#auList').onclick=async e=>{
   if(e.target.closest('[data-aum]')){auAll=!auAll;renderAuto();return}

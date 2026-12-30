@@ -102,3 +102,10 @@ if 'BaoThucActivity' not in s:
     </application>''')
     mf.write_text(s)
 print('Đã thêm báo thức giao hàng')
+
+# ----- lưu file sao lưu thẳng vào Tài liệu/SoBanCaPhe (không hỏi) -----
+s = mf.read_text()
+if 'requestLegacyExternalStorage' not in s:
+    rep('    <application', '    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    <application android:requestLegacyExternalStorage="true"')
+    mf.write_text(s)
+print('Đã cho lưu file sao lưu vào Tài liệu')

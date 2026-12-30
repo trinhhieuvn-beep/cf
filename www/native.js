@@ -1,7 +1,6 @@
 /* Cầu nối giữa app và điện thoại Android (Capacitor).
    - Lưu / gửi file (Excel, sao lưu, lịch) qua bảng Chia sẻ của điện thoại.
-   - Thông báo nhắc giao hàng lúc 6h, 7h sáng và 8h tối, kể cả khi đang dùng app khác.
-   - Đọc tin báo tiền vào để app tự tích "đã trả" (TienVao). */
+   - Thông báo nhắc giao hàng lúc 6h, 7h sáng và 8h tối, kể cả khi đang dùng app khác. */
 (function () {
   var C = window.Capacitor;
   if (!C || typeof C.isNativePlatform !== 'function' || !C.isNativePlatform()) return;
@@ -97,19 +96,7 @@
     try { LN.addListener('localNotificationActionPerformed', function () { location.hash = 'lich-giao'; }); } catch (e) {}
   }
 
-  // ----- tiền vào tự động: đọc tin báo biến động số dư (Zalo, app ngân hàng) -----
-  var TVP = P.TienVao || (typeof C.registerPlugin === 'function' ? C.registerPlugin('TienVao') : null);
-  var tv = TVP ? {
-    status: function () { return TVP.status().then(function (r) { return !!(r && r.on); }); },
-    openSettings: function () { return TVP.openSettings(); },
-    openAppInfo: function () { return TVP.openAppInfo(); },
-    pending: function () { return TVP.pending().then(function (r) { return (r && r.items) || []; }); },
-    ack: function (ids) { return TVP.ack({ ids: ids }); },
-    on: function (cb) { try { TVP.addListener('tien', cb); } catch (e) {} }
-  } : null;
-
   window.NATIVE = {
-    tv: tv,
     dl: dl,
     plan: function (l) { lich = (l || []).slice(); clearTimeout(tmr); tmr = setTimeout(function () { apply().catch(function () {}); }, 1500); }
   };

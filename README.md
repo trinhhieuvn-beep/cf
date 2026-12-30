@@ -48,6 +48,15 @@ Kiểm tra: trong repo phải thấy thư mục `.github`. Nếu không thấy, 
 2. Gửi file `.json` đó sang điện thoại (Zalo, Drive, email…).
 3. Trong app: tab **Sao lưu** → **Chọn file sao lưu** → chọn file vừa gửi.
 
+### 6. Tự tích "đã trả" khi có tiền vào
+App đọc tin báo biến động số dư (Zalo, app ngân hàng) và tự tích "đã trả" cho đơn khớp.
+1. Trong app: tab **Đơn hàng** → ô **💰 Tiền vào tự động** → **Bật quyền đọc thông báo** → chọn **Sổ bán cà phê** → bật → **Cho phép**.
+2. Nếu nút bật bị mờ hoặc báo **"Cài đặt bị hạn chế"** (Android 13 trở lên): Cài đặt → Ứng dụng → Sổ bán cà phê → nút **⋮** góc trên → **Cho phép cài đặt bị hạn chế**, rồi làm lại bước 1.
+3. Tin có mã hóa đơn (VD `HD2912QAP`) và đúng số tiền: app tự tích, kể cả nợ cũ in trên hóa đơn.
+   Tin không có mã hoặc lệch tiền: app hiện trong ô Tiền vào để chọn đơn. Tích nhầm thì bấm **Hoàn tác**.
+4. Máy Xiaomi/Oppo/Vivo/Samsung hay tự tắt app chạy nền: Cài đặt → Ứng dụng → Sổ bán cà phê → **Pin** → **Không giới hạn** (và bật **Tự khởi động** nếu có).
+   Tin báo vẫn được cất lại khi app đang tắt; mở app lên là app tự tích.
+
 ## Cập nhật app sau này
 - Thay file `app-goc.html` bằng bản mới của trang trên Claude, chạy `python3 tools/make_www.py`,
   rồi tải `app-goc.html` và `www/index.html` lên GitHub. GitHub tự build bản mới trong mục Releases.
@@ -55,7 +64,8 @@ Kiểm tra: trong repo phải thấy thư mục `.github`. Nếu không thấy, 
 
 ## Các file trong gói
 - `www/` – app (giao diện, font, thư viện Excel đều nằm sẵn để chạy offline).
-- `www/native.js` – phần nối với điện thoại: thông báo nhắc giao, lưu và chia sẻ file.
+- `www/native.js` – phần nối với điện thoại: thông báo nhắc giao, lưu và chia sẻ file, tiền vào tự động.
+- `android-extra/java/` – phần đọc thông báo tiền vào (TienVaoService, TienVaoPlugin).
 - `app-goc.html` – bản gốc trên Claude. `tools/make_www.py` chuyển bản gốc thành `www/index.html`.
 - `assets/` – biểu tượng và màn hình chờ.
 - `android-extra/` – khoá ký app (giữ nguyên để cập nhật không mất dữ liệu) và chỉnh sửa cho Android.

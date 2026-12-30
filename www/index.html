@@ -502,6 +502,8 @@ details.cbd summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
 }
 /* đăng nhập, hoạt động, gửi */
 .whoc{margin-left:10px;padding:2px 10px;border-radius:999px;border:1px solid #ffffff38;background:#ffffff14;color:#f3e9df;font:inherit;font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;cursor:pointer;vertical-align:1px}
+body.guest #tabs,body.guest #p-tong-quan .ph.sp,body.guest #nhB,body.guest #nhP,body.guest #tvCard{display:none!important}.whoc.gin{background:var(--crema);color:#2a1810;border-color:var(--crema);font-weight:700}
+.bkbt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.bkbt .btn{min-height:52px;font-size:17px}.rsp{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}#multi:has(#appUrl:not([hidden])){display:none}
 .lgn{position:fixed;inset:0;z-index:60;background:radial-gradient(130% 120% at 0% 0%,#6e1a2a 0%,#45191a 38%,#2a1810 72%);display:grid;place-items:center;padding:20px;overflow:auto}
 .lgf{width:min(380px,100%);background:var(--bg);color:var(--ink);border-radius:22px;padding:26px 22px;display:grid;gap:12px;box-shadow:0 20px 60px #0007}
 .lgf .brand{color:var(--crema);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}.lgf h2{margin:0 0 4px;font-size:24px}
@@ -1031,26 +1033,18 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
     <section class="bsec" id="tkSec" hidden><div class="qh"><h2>Tài khoản</h2><button type="button" class="qm ql" aria-expanded="false" aria-controls="wTk" aria-label="Giải thích">?</button></div>
       <div class="why whyl" id="wTk" hidden>Mỗi người đăng nhập bằng tên và mật khẩu riêng, app ghi lại ai làm gì trong tab Nhật ký. Muốn đổi mật khẩu thì điền vào ô mật khẩu mới rồi bấm Lưu, để trống là giữ mật khẩu cũ.</div>
       <form id="tkF" class="tkf" novalidate><div id="tkL"></div><div class="acts"><button class="btn cr" id="tkS">Lưu</button></div><p class="err" id="tkE"></p></form></section>
-    <section class="bsec">
-      <div class="qh"><h2>Tự động sao lưu hàng ngày</h2><button type="button" class="qm ql" aria-expanded="false" aria-controls="wAu" aria-label="Giải thích">?</button></div>
-      <div class="why whyl" id="wAu" hidden>Mỗi ngày lúc 00:01 app tự chép toàn bộ giao dịch, lịch giao và bảng giá thành một bản sao lưu online. Nếu lúc đó không ai mở app thì app sao lưu ngay lần đầu có người mở trong ngày. Giữ bản của từng ngày trong 7 ngày gần nhất, bản của từng tuần trong 4 tuần, cũ hơn thì mỗi tháng 1 bản trong 1 năm. Không cần bấm gì. Lỡ xoá nhầm thì bấm “Khôi phục” ở bản muốn lấy lại: app chỉ thêm lại những giao dịch và lịch giao bị mất, không xoá hay sửa gì của hiện tại. Muốn có file trong máy thì bấm “Tải file” ở bản đó, file lưu vào thư mục Tải về (Download) của máy.</div>
-      <p class="binf" id="auInfo"></p>
-      <div class="acts"><button type="button" class="btn cr" id="auNow">Sao lưu ngay</button></div>
-      <div id="auList" class="aul"></div>
-    </section>
-    <section class="bsec">
-      <div class="qh"><h2>Sao lưu dữ liệu</h2><button type="button" class="qm ql" aria-expanded="false" aria-controls="wBk" aria-label="Giải thích">?</button></div>
-      <div class="why whyl" id="wBk" hidden>File sao lưu chứa toàn bộ giao dịch và bảng giá. Hãy cất file vào Google Drive, Zalo “Cloud của tôi” hoặc email để giữ an toàn. App đã tự sao lưu online hằng ngày, nhưng mỗi tháng vẫn nên tải 1 file cất ra ngoài.</div>
-      <p class="binf" id="bkInfo"></p>
-      <div class="acts"><button class="btn cr" id="bkSave">Tải file sao lưu</button></div>
-      <label class="bkau"><input type="checkbox" id="bkAuto"> Tự lưu file vào máy khi mở app lần đầu mỗi ngày</label>
-    </section>
-    <section class="bsec">
-      <div class="qh"><h2>Khôi phục từ file sao lưu</h2><button type="button" class="qm ql" aria-expanded="false" aria-controls="wRs" aria-label="Giải thích">?</button></div>
-      <div class="why whyl" id="wRs" hidden>Dữ liệu trong file được gộp vào dữ liệu hiện có: giao dịch nào đã có thì giữ nguyên, giao dịch nào bị mất thì thêm lại. Không xoá gì.</div>
-      <div class="acts"><label class="btn gh">Chọn file sao lưu (.json)<input type="file" id="bkFile" class="vh" accept=".json,application/json"></label></div>
-      <div id="bkPrev" class="bkp"></div>
-      <p class="note" id="bkProg"></p>
+    <section class="bsec bkx">
+      <div class="qh"><h2>Sao lưu dữ liệu</h2><button type="button" class="qm ql" aria-expanded="false" aria-controls="wBx" aria-label="Giải thích">?</button></div>
+      <div class="why whyl" id="wBx" hidden><b>Backup:</b> bấm là app sao lưu online toàn bộ giao dịch, lịch giao và bảng giá ngay lúc đó. Ngoài ra app vẫn tự sao lưu mỗi ngày, giữ bản từng ngày trong 7 ngày, từng tuần trong 4 tuần, mỗi tháng 1 bản trong 1 năm.<br><b>Restore:</b> hiện các bản đã lưu. Bấm “Khôi phục” ở bản muốn lấy lại: app chỉ thêm lại giao dịch và lịch giao bị mất, không xoá hay sửa gì của hiện tại. “Tải file” để lưu bản đó vào máy. Có file .json trong máy thì bấm “Chọn file trong máy”.</div>
+      <p class="binf" id="bkLast"></p>
+      <div class="bkbt"><button type="button" class="btn cr" id="bkUp">⬆ Backup</button><button type="button" class="btn gh" id="bkRs" aria-expanded="false" aria-controls="rsP">⬇ Restore</button></div>
+      <div id="rsP" class="rsp" hidden>
+        <div id="auList" class="aul"></div>
+        <div class="acts"><label class="btn gh">Chọn file trong máy (.json)<input type="file" id="bkFile" class="vh" accept=".json,application/json"></label></div>
+        <div id="bkPrev" class="bkp"></div>
+        <p class="note" id="bkProg"></p>
+      </div>
+      <div hidden><p id="auInfo"></p><button type="button" id="auNow"></button><p id="bkInfo"></p><button type="button" id="bkSave"></button><input type="checkbox" id="bkAuto"></div>
     </section>
   </div>
   <div class="card bk" id="multi">
@@ -1117,11 +1111,12 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
 </section>
 <div class="lgn" id="lnO" hidden><form class="lgf" id="lnF" novalidate>
   <span class="brand">Café Trịnh</span><h2>Đăng nhập sổ bán</h2>
-  <label>Tên đăng nhập<input id="lnU" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="VD: trang"></label>
+  <label>Tên đăng nhập<input id="lnU" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="hieu"></label>
   <label>Mật khẩu<input id="lnP" type="password" autocomplete="current-password"></label>
   <p class="err" id="lnE" role="alert"></p>
   <button class="btn cr">Đăng nhập</button>
-  <p class="note">Đăng nhập để app ghi lại ai thêm, sửa hay xoá đơn và báo cho người kia.</p>
+  <p class="note">Đăng nhập để lên đơn và sửa sổ. Không đăng nhập vẫn xem được Tổng quan.</p>
+  <button type="button" class="btn gh" id="lnX">Để sau, xem Tổng quan</button>
 </form></div>
 <div class="hdm" id="ivM" hidden role="dialog" aria-modal="true" aria-labelledby="ivT"><div class="hdc">
   <div class="hdt"><b id="ivT">Hóa đơn gửi khách</b><button type="button" class="lgrm" id="ivX" aria-label="Đóng">×</button></div>
@@ -1224,7 +1219,7 @@ const unitPrice=r=>+r.kg&&!+r.chai?vnd(r.giaKg)+'/kg':+r.chai&&!+r.kg?vnd(r.giaC
 
 function toast(msg,undoFn,label){if(qNote){msg+=' · đã lưu trên máy, có mạng sẽ tự đồng bộ';qNote=false}$('#tmsg').textContent=msg;undo=undoFn||null;$('#tbtn').textContent=label||'Hoàn tác';$('#tbtn').hidden=!undoFn;$('#toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('#toast').hidden=true;undo=null},undoFn?(label?10000:7000):3500)}
 $('#tbtn').onclick=()=>{const u=undo;undo=null;$('#toast').hidden=true;if(u)u()};
-const errMsg=e=>e&&e.code==='quota_exceeded'?'Bộ nhớ đã đầy, hãy xuất Excel và xoá bớt giao dịch cũ':e&&e.code==='invalid_argument'?'Bạn chỉ có quyền xem, không ghi được':'Không lưu được, thử lại nhé';
+const errMsg=e=>e&&e.code==='login'?'Đăng nhập để ghi sổ':e&&e.code==='quota_exceeded'?'Bộ nhớ đã đầy, hãy xuất Excel và xoá bớt giao dịch cũ':e&&e.code==='invalid_argument'?'Bạn chỉ có quyền xem, không ghi được':'Không lưu được, thử lại nhé';
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(rows))}catch(e){toast('Trình duyệt không cho lưu dữ liệu')}}
 async function put(r){if(cloud)return wr('giaodich','set',r.id,r);if(store)await store.doc(r.id).set(r);else{const i=rows.findIndex(x=>x.id===r.id);if(i>=0)rows[i]=r;else rows.push(r);saveLocal();render()}}
 async function del(id){if(cloud)return wr('giaodich','del',id);if(store)await store.doc(id).delete();else{rows=rows.filter(x=>x.id!==id);saveLocal();render()}}
@@ -1327,18 +1322,23 @@ function render(){
 
 // ----- tài khoản & nhật ký hoạt động (giữ 1 năm) -----
 const LME='caphe-me',LTK='caphe-taikhoan',LHQ='caphe-hdq',HD_DAYS=366;
-const TK_DEF={users:[{u:'trang',ten:'Trang',h:'77cafee74e4ad380313f71416726b1c80f1632452c57419cf634dbaa4c205482'},{u:'hieu',ten:'Hiếu',h:'236f64704e05acef9d0d9bcf442052706133c1169a1202417a4634cc347ceafe'}]};
-let tk=TK_DEF,me='',tkRef=null,hdCol=null,hd=[],hdQ=[],hdFil='',hdKf='',hdLim=100,hdLoaded=false;
+const TK_DEF={users:[{u:'hieu',ten:'Hiếu',h:'236f64704e05acef9d0d9bcf442052706133c1169a1202417a4634cc347ceafe'}]};
+let tkOn=false,lnWant=false,tk=TK_DEF,me='',tkRef=null,hdCol=null,hd=[],hdQ=[],hdFil='',hdKf='',hdLim=100,hdLoaded=false;
 const unAcc=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();
-const cleanTk=d=>{const l=d&&Array.isArray(d.users)?d.users.filter(x=>x&&/^[a-z0-9_]{1,20}$/.test(x.u)&&/^[0-9a-f]{64}$/.test(x.h)).slice(0,10).map(x=>({u:x.u,ten:String(x.ten||x.u).slice(0,30),h:x.h})):[];return l.length?{users:l}:TK_DEF};
+const cleanTk=d=>{const l=d&&Array.isArray(d.users)?d.users.filter(x=>x&&x.u==='hieu'&&/^[0-9a-f]{64}$/.test(x.h)).slice(0,10).map(x=>({u:x.u,ten:String(x.ten||x.u).slice(0,30),h:x.h})):[];return l.length?{users:l}:TK_DEF};
 const meU=()=>tk.users.find(x=>x.u===me);
 const tenOf=u=>(tk.users.find(x=>x.u===u)||{}).ten||u||'?';
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const hashPw=(u,p)=>sha('caphe|'+u+'|'+p);
 function tkInit(){try{tk=cleanTk(JSON.parse(localStorage.getItem(LTK)))}catch(e){}try{me=localStorage.getItem(LME)||''}catch(e){}try{hdQ=JSON.parse(localStorage.getItem(LHQ))||[]}catch(e){hdQ=[]}
-  $('#tkSec').hidden=false;$('#tabNk').hidden=false;idleCheck(true);tkGate()}
+  tkOn=true;idleCheck(true);tkGate()}
 function tkSet(d){tk=cleanTk(d);try{localStorage.setItem(LTK,JSON.stringify(tk))}catch(e){}tkGate();renderTk();hdRender()}
-function tkGate(){const u=meU();$('#lnO').hidden=!!u;if(u&&typeof maybeAuto==='function')setTimeout(maybeAuto,1500);const c=$('#whoC');c.hidden=!u;if(u)c.textContent='👤 '+u.ten;if(!u){setTimeout(()=>{if(!$('#lnO').hidden)$('#lnU').focus()},50)}}
+function tkGate(){const u=meU(),g=tkOn&&!u;if(u)lnWant=false;$('#lnO').hidden=!(g&&lnWant);document.body.classList.toggle('guest',g);$('#tabNk').hidden=!u;
+  if(u&&typeof maybeAuto==='function')setTimeout(maybeAuto,1500);const c=$('#whoC');c.hidden=!tkOn;c.textContent=u?'👤 '+u.ten:'🔑 Đăng nhập';c.classList.toggle('gin',g);
+  if(g&&location.hash&&location.hash!=='#tong-quan'&&typeof route==='function'){history.replaceState(null,'','#tong-quan');route('tong-quan')}
+  if(!$('#lnO').hidden)setTimeout(()=>{if(!$('#lnO').hidden)$('#lnU').focus()},50)}
+function lnOpen(){if(!tkOn||meU())return;lnWant=true;tkGate()}
+$('#lnX').onclick=()=>{lnWant=false;$('#lnE').textContent='';tkGate()};
 $('#lnF').onsubmit=async e=>{e.preventDefault();const u=unAcc($('#lnU').value).replace(/\s+/g,''),p=$('#lnP').value,x=tk.users.find(y=>y.u===u);
   if(!u||!p){$('#lnE').textContent='Nhập tên đăng nhập và mật khẩu';return}
   let ok=false;try{ok=!!x&&await hashPw(u,p)===x.h}catch(er){$('#lnE').textContent='Trình duyệt không hỗ trợ đăng nhập, hãy cập nhật iOS / trình duyệt';return}
@@ -1346,7 +1346,7 @@ $('#lnF').onsubmit=async e=>{e.preventDefault();const u=unAcc($('#lnU').value).r
   me=u;actT=Date.now();try{localStorage.setItem(LME,u);localStorage.setItem(LACT,String(actT))}catch(er){}$('#lnE').textContent='';$('#lnP').value='';
   hdAdd('dn','Đăng nhập'+(/iPhone|iPad/.test(navigator.userAgent)?' trên iPhone/iPad':/Android/.test(navigator.userAgent)?' trên Android':/Mac|Windows/.test(navigator.userAgent)?' trên máy tính':''));tkGate();hdNot=null;hdNotify();toast('Chào '+x.ten+'!')};
 function logout(auto,at){if(me)hdAdd('xuat',auto?'Đăng xuất tự động (30 ngày không dùng)':'Đăng xuất',at);me='';try{localStorage.removeItem(LME)}catch(e){}$('#lnU').value='';$('#lnE').textContent=auto?'Đã tự đăng xuất vì 30 ngày không dùng. Đăng nhập lại nhé.':'';tkGate();hdRender();hdNot=null;nbHide();hdBadge()}
-$('#whoC').onclick=()=>toast('Đang đăng nhập: '+tenOf(me)+' · máy này giữ đăng nhập, 30 ngày không dùng mới tự đăng xuất',()=>logout(false),'Đăng xuất');
+$('#whoC').onclick=()=>meU()?toast('Đang đăng nhập: '+tenOf(me)+' · máy này giữ đăng nhập, 30 ngày không dùng mới tự đăng xuất',()=>logout(false),'Đăng xuất'):lnOpen();
 // tự đăng xuất sau 30 ngày không thao tác
 const IDLE=30*864e5,LACT='caphe-act';let actT=0;
 function actMark(){if(!me)return;const n=Date.now();if(n-actT<10000)return;actT=n;try{localStorage.setItem(LACT,String(n))}catch(e){}}
@@ -2820,7 +2820,7 @@ const fbOn=()=>{try{return localStorage.getItem(LFBON)!=='0'}catch(e){return tru
 $('#bkAuto').checked=fbOn();
 $('#bkAuto').onchange=()=>{try{localStorage.setItem(LFBON,$('#bkAuto').checked?'1':'0')}catch(e){}toast($('#bkAuto').checked?'Đã bật: mỗi ngày lần đầu mở app sẽ tự lưu file vào máy':'Đã tắt tự lưu file vào máy')};
 function fileDaily(){
-  if(!dl||!fbOn()||!rows.length||!$('#lnO').hidden||document.hidden)return;
+  if(!dl||!fbOn()||!rows.length||(tkOn&&!meU())||document.hidden)return;
   try{if(localStorage.getItem(LFB)===tdy())return;localStorage.setItem(LFB,tdy())}catch(e){return}
   bkFile(true)}
 const ID_RE=/^[A-Za-z0-9_\-~:@+][A-Za-z0-9_\-.~:@+]{0,99}$/,D_RE=/^\d{4}-\d{2}-\d{2}$/;
@@ -2920,6 +2920,7 @@ async function auLoad(e){
 function renderAuto(){
   const box=$('#auList');if(!box)return;const l=auIdx;
   $('#auInfo').textContent=auErr||(l.length?`Đang bật · bản gần nhất ${fmtDT(l[0].at)} · có ${l.length} bản, giữ ${cloud?'mỗi ngày trong 7 ngày, mỗi tuần trong 4 tuần và mỗi tháng 1 bản trong 1 năm':'2 bản gần nhất'}`:cloud&&!auReady?'Đang kiểm tra bản sao lưu tự động…':rows.length?'Đang bật · bản đầu tiên sẽ được tạo ngay khi dữ liệu tải xong.':'Đang bật · khi có giao dịch, app sẽ tự sao lưu mỗi tuần.');
+  {const L=$('#bkLast');if(L)L.textContent=l.length?`Bản sao lưu gần nhất: ${fmtDT(l[0].at).slice(11)} ngày ${fmtDT(l[0].at).slice(0,10)} · ${l[0].count} giao dịch · ${l[0].nlich} lịch giao`:(cloud&&!auReady?'Đang kiểm tra bản sao lưu…':'Chưa có bản sao lưu nào. Bấm Backup để sao lưu ngay.')}
   const sh=auAll?l:l.slice(0,5);
   box.innerHTML=sh.map(x=>`<div class="aui"><div class="aut"><b>${esc(dayHead(x.id))}/${x.id.slice(0,4)}</b><small>${x.count} giao dịch · ${x.nlich} lịch giao · lúc ${esc(fmtDT(x.at).slice(11))}</small></div><div class="aua"><button type="button" class="sm" data-aur="${esc(x.id)}">Khôi phục</button><button type="button" class="sm" data-aud="${esc(x.id)}">Tải file</button></div></div>`).join('')+(l.length>5?`<button type="button" class="lk aum" data-aum="1">${auAll?'Thu gọn':`Xem thêm ${l.length-5} bản cũ hơn`}</button>`:'');
 }
@@ -2931,6 +2932,8 @@ $('#auNow').onclick=async()=>{
   const ok=await doAuto();b.disabled=false;b.textContent='Sao lưu ngay';
   toast(ok?`Đã sao lưu ${rows.length} giao dịch lúc ${fmtDT(Date.now()).slice(11)}`:(auErr||'Chưa sao lưu được, thử lại sau'));
 };
+$('#bkUp').onclick=async()=>{const b=$('#bkUp');if(b.disabled)return;b.disabled=true;b.textContent='Đang sao lưu…';try{await $('#auNow').onclick()}finally{b.disabled=false;b.textContent='⬆ Backup'}};
+$('#bkRs').onclick=()=>{const P=$('#rsP'),on=P.hidden;P.hidden=!on;$('#bkRs').setAttribute('aria-expanded',on);if(on){renderAuto();P.scrollIntoView({block:'nearest'})}};
 $('#auList').onclick=async e=>{
   if(e.target.closest('[data-aum]')){auAll=!auAll;renderAuto();return}
   const b=e.target.closest('[data-aur],[data-aud]');if(!b)return;const x=auIdx.find(y=>y.id===(b.dataset.aur||b.dataset.aud));if(!x)return;
@@ -2945,6 +2948,7 @@ $('#cpUrl').onclick=async()=>{try{await navigator.clipboard.writeText($('#appUrl
 // ----- tabs -----
 function route(h){
   if(h==='cham-soc')h='khach-hang';
+  if(tkOn&&!meU()&&h&&h!=='tong-quan'){h='tong-quan';try{history.replaceState(null,'','#tong-quan')}catch(e){}lnOpen()}
   if(h==='ban-tui'||h==='ban-chai'||h==='ban-cacao'||h==='ban-hang')h='lich-giao';
   if(!VIEWS.includes(h))h='tong-quan';
   const pane=h.startsWith('ban-')?'ban-hang':h;
@@ -3076,6 +3080,7 @@ function stLine(){
     :connected?`Đã lưu online · ${rows.length} giao dịch`:'Mạng yếu · đang hiện dữ liệu lưu trên máy, vẫn ghi đơn được';
 }
 async function wr(col,op,id,data){
+  if(tkOn&&!meU()){lnOpen();const e=new Error('login');e.code='login';throw e}
   const o={col,op,id,data};try{hdLog(col,op,id,data)}catch(e){}
   if(refOf(col)&&navigator.onLine!==false&&!outbox.length){
     try{await withTO(exec(o),10000);connected=true;applyRaw(o);recompute();render();saveCache();stLine();return}

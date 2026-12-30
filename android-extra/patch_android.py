@@ -34,3 +34,45 @@ rep("    buildTypes {\n        release {\n            minifyEnabled true", """  
             minifyEnabled false""")
 p.write_text(s)
 print('Đã chỉnh android/')
+
+# ----- tự tích "đã trả" khi có tin báo tiền vào (đọc thông báo Zalo / ngân hàng) -----
+pkg = android / 'app/src/main/java/vn/sobancaphe/app'
+for f in (extra / 'java').glob('*.java'):
+    shutil.copy(f, pkg / f.name)
+m = pkg / 'MainActivity.java'
+s = m.read_text()
+if 'registerPlugin(TienVaoPlugin.class)' not in s:
+    if 'super.onCreate(savedInstanceState);' in s:
+        rep('super.onCreate(savedInstanceState);', 'registerPlugin(TienVaoPlugin.class);\n        super.onCreate(savedInstanceState);')
+    elif 'extends BridgeActivity {}' in s:
+        rep('extends BridgeActivity {}', '''extends BridgeActivity {
+    @Override
+    protected void onCreate(android.os.Bundle savedInstanceState) {
+        registerPlugin(TienVaoPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+}''')
+    else:
+        rep('extends BridgeActivity {', '''extends BridgeActivity {
+    @Override
+    protected void onCreate(android.os.Bundle savedInstanceState) {
+        registerPlugin(TienVaoPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+''')
+    m.write_text(s)
+mf = android / 'app/src/main/AndroidManifest.xml'
+s = mf.read_text()
+if 'TienVaoService' not in s:
+    rep('    </application>', '''        <service
+            android:name=".TienVaoService"
+            android:label="Sổ bán cà phê – tự tích tiền vào"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>''')
+    mf.write_text(s)
+print('Đã thêm phần tự tích tiền vào')

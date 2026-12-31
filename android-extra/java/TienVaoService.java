@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 import org.json.JSONObject;
 
 /**
- * Đọc thông báo trên điện thoại (Zalo, app ngân hàng...). Mỗi tin giống tin báo tiền vào
+ * Đọc thông báo của Techcombank (app Techcombank hoặc tin Zalo từ Techcombank). Mỗi tin giống tin báo tiền vào
  * (có "+số tiền" và chữ VND / đ / số dư / TK...) được cất vào hàng đợi cho app tự tích "đã trả".
  * Zalo hay gộp nhiều tin vào 1 thông báo: tách từng tin ra để không sót khoản nào.
  * Khi vừa được bật lại (hoặc mở app), đọc lại các thông báo đang còn trên máy.
@@ -19,7 +19,8 @@ import org.json.JSONObject;
 public class TienVaoService extends NotificationListenerService {
     static final Pattern MONEY = Pattern.compile("\\+\\s?\\d{1,3}(?:[.,]\\d{3})+|\\+\\s?\\d{4,}");
     static final Pattern BANK = Pattern.compile("(?iu)\\d\\s?(?:vnd|vnđ|đ)|s[ốo] d[ưu]|\\bsd\\b|\\btk\\b|t[àa]i kho[ảa]n|bi[ếe]n đ[ộo]ng|\\bgd\\b|giao d[ịi]ch");
-    private static final Pattern WATCH = Pattern.compile("(?i)zalo|bank|tcb|momo|vcb|mbmobile|bidv|vietin|acb|tpb|vib|shb|ocb|zalopay");
+    /** Chỉ đọc tin của Techcombank: từ app Techcombank, hoặc tin Zalo có tên Techcombank. */
+    static final Pattern TCB = Pattern.compile("(?i)techcombank|\\btcb\\b");
     static volatile TienVaoService inst;
 
     @Override
@@ -85,11 +86,13 @@ public class TienVaoService extends NotificationListenerService {
             String one = str(big != null ? big : ex.getCharSequence(Notification.EXTRA_TEXT));
             if (texts.isEmpty() && !one.isEmpty()) { texts.add(one); times.add(0L); }
             if (texts.isEmpty() && n.tickerText != null) { texts.add(str(n.tickerText)); times.add(0L); }
-            boolean watch = WATCH.matcher(pkg).find();
+            String sub = str(ex.getCharSequence(Notification.EXTRA_SUB_TEXT));
+            boolean tcbAll = TCB.matcher(pkg).find() || TCB.matcher(title).find() || TCB.matcher(sub).find();
             for (int i = 0; i < texts.size(); i++) {
                 String text = texts.get(i), all = title + "\n" + text;
+                if (!tcbAll && !TCB.matcher(text).find()) continue; // không phải Techcombank: bỏ qua, không lưu
                 boolean ok = MONEY.matcher(all).find() && BANK.matcher(all).find();
-                if (watch || ok) TienVaoStore.log(this, pkg, title, text, sbn.getPostTime(), ok);
+                TienVaoStore.log(this, pkg, title, text, sbn.getPostTime(), ok);
                 if (!ok) continue;
                 long ts = times.get(i) > 0 ? times.get(i) : sbn.getPostTime();
                 String h = Integer.toHexString((pkg + "|" + text).hashCode());

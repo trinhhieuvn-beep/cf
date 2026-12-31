@@ -16,8 +16,19 @@
 
   // ----- lưu file -----
   function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+  var TPx = P.TienVao || (typeof C.registerPlugin === 'function' ? C.registerPlugin('TienVao') : null);
   var dl = {
     quiet: true,
+    // gửi ảnh thẳng vào 1 app (Zalo, Messenger...)
+    gui: TPx ? async function (o) {
+      if (!FS) { var e0 = new Error('no plugin'); e0.code = 'host_unavailable'; throw e0; }
+      var name = String(o.filename || 'hoa-don.png').replace(/[^\w.\-]+/g, '_'), d = o.data;
+      var u8 = d instanceof Uint8Array ? d : new Uint8Array(d.buffer || d);
+      var r = await FS.writeFile({ path: name, directory: 'CACHE', data: b64(u8) });
+      try { await TPx.guiAnh({ path: r.uri, pkg: o.pkg || '' }); }
+      catch (er) { var e = new Error((er && er.message) || 'Không gửi được'); e.code = er && er.code; throw e; }
+      return { status: 'sent' };
+    } : null,
     save: async function (o) {
       if (!FS || !SH) { var e = new Error('no plugin'); e.code = 'host_unavailable'; throw e; }
       var name = String(o.filename || 'file').replace(/[^\w.\-]+/g, '_'), data = o.data, opts = { path: name, directory: 'CACHE' };

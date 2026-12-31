@@ -113,6 +113,33 @@ public class TienVaoPlugin extends Plugin {
         call.resolve(r);
     }
 
+    /** Gửi ảnh (hoá đơn) thẳng vào 1 app: pkg = com.zing.zalo, com.facebook.orca...; không có pkg thì mở bảng chọn app. */
+    @PluginMethod
+    public void guiAnh(PluginCall call) {
+        String path = call.getString("path", null), pkg = call.getString("pkg", null);
+        try {
+            android.net.Uri src = android.net.Uri.parse(path);
+            java.io.File f = new java.io.File(src.getPath());
+            android.net.Uri u = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent i = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, u)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            i.setClipData(android.content.ClipData.newRawUri("", u));
+            if (pkg != null && !pkg.isEmpty()) {
+                i.setPackage(pkg);
+                getContext().startActivity(i);
+            } else {
+                Intent c = Intent.createChooser(i, "Gửi hóa đơn");
+                c.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                getContext().startActivity(c);
+            }
+            call.resolve();
+        } catch (android.content.ActivityNotFoundException e) {
+            call.reject("Máy chưa cài app này", "not_installed");
+        } catch (Exception e) {
+            call.reject(String.valueOf(e.getMessage()));
+        }
+    }
+
     @PluginMethod
     public void logs(PluginCall call) {
         try {

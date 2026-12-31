@@ -198,6 +198,9 @@
   var TVP = P.TienVao || (typeof C.registerPlugin === 'function' ? C.registerPlugin('TienVao') : null);
   var tv = TVP ? {
     status: function () { return TVP.status().then(function (r) { return !!(r && r.on); }); },
+    info: function () { return TVP.status().then(function (r) { return r || {}; }); },
+    scan: function () { return TVP.scan ? TVP.scan().then(function (r) { return r || {}; }) : Promise.resolve({ ok: false }); },
+    logs: function () { return TVP.logs ? TVP.logs().then(function (r) { return (r && r.items) || []; }) : Promise.resolve([]); },
     openSettings: function () { return TVP.openSettings(); },
     openAppInfo: function () { return TVP.openAppInfo(); },
     pending: function () { return TVP.pending().then(function (r) { return (r && r.items) || []; }); },

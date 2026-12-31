@@ -35,6 +35,37 @@ final class TienVaoStore {
         return true;
     }
 
+    /** Ghi lại thời điểm phần đọc thông báo chạy (conn) và lần cuối đọc 1 thông báo (seen). */
+    static void mark(Context c, String k) {
+        sp(c).edit().putLong(k, System.currentTimeMillis()).apply();
+    }
+
+    static long when(Context c, String k) {
+        return sp(c).getLong(k, 0);
+    }
+
+    /** Nhật ký 40 tin gần nhất từ Zalo / app ngân hàng (chỉ lưu trên máy) để kiểm tra vì sao một khoản chưa vào. */
+    static synchronized void log(Context c, String pkg, String title, String text, long ts, boolean ok) {
+        try {
+            SharedPreferences p = sp(c);
+            JSONArray a = read(p, "log"), b = new JSONArray();
+            String key = pkg + "|" + text;
+            for (int i = Math.max(0, a.length() - 39); i < a.length(); i++) {
+                JSONObject o = a.optJSONObject(i);
+                if (o != null && !key.equals(o.optString("pkg") + "|" + o.optString("text"))) b.put(o);
+            }
+            JSONObject o = new JSONObject();
+            o.put("pkg", pkg).put("title", title.length() > 80 ? title.substring(0, 80) : title)
+                .put("text", text.length() > 400 ? text.substring(0, 400) : text).put("ts", ts).put("ok", ok);
+            b.put(o);
+            p.edit().putString("log", b.toString()).apply();
+        } catch (Exception ignored) {}
+    }
+
+    static synchronized String logs(Context c) {
+        return read(sp(c), "log").toString();
+    }
+
     static synchronized String all(Context c) {
         return read(sp(c), KEY).toString();
     }

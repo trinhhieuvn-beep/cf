@@ -86,9 +86,40 @@ public class TienVaoPlugin extends Plugin {
 
     @PluginMethod
     public void status(PluginCall call) {
+        boolean on = enabled();
+        if (on && TienVaoService.inst == null) rebind();
         JSObject r = new JSObject();
-        r.put("on", enabled());
+        r.put("on", on);
+        r.put("running", TienVaoService.inst != null);
+        r.put("conn", TienVaoStore.when(getContext(), "conn"));
+        r.put("seen", TienVaoStore.when(getContext(), "seen"));
         call.resolve(r);
+    }
+
+    private void rebind() {
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 24)
+                android.service.notification.NotificationListenerService.requestRebind(new android.content.ComponentName(getContext(), TienVaoService.class));
+        } catch (Exception ignored) {}
+    }
+
+    /** Đọc lại các thông báo đang có trên máy (ví dụ tin chuyển khoản đến lúc app chưa đọc được). */
+    @PluginMethod
+    public void scan(PluginCall call) {
+        JSObject r = new JSObject();
+        TienVaoService s = TienVaoService.inst;
+        if (s == null) { if (enabled()) rebind(); r.put("ok", false); r.put("found", 0); }
+        else { r.put("ok", true); r.put("found", s.scanAll()); }
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void logs(PluginCall call) {
+        try {
+            JSObject r = new JSObject();
+            r.put("items", new JSArray(TienVaoStore.logs(getContext())));
+            call.resolve(r);
+        } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
     }
 
     @PluginMethod

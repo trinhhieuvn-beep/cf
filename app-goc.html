@@ -847,6 +847,7 @@ form.pqr{grid-template-columns:1fr;background:var(--sel);border-radius:14px;padd
     <div class="chips" id="odPay" role="group" aria-label="Thanh toán"><button type="button" data-op="0">Còn nợ</button><button type="button" data-op="1">Đã trả</button></div>
     <label>Ghi chú<input id="odGc" placeholder="VD: gọi trước khi tới"></label>
     <p class="err" id="odE"></p>
+    <label class="chk odah"><input type="checkbox" id="odAh"> 🧾 Lưu xong mở hoá đơn luôn</label>
     <div class="acts"><button class="btn cr" id="odS">Lưu đơn</button><button type="button" class="btn gh" id="odHd">Hóa đơn</button><button type="button" class="btn gh" id="odX">Huỷ</button></div>
   </form>
 
@@ -2062,11 +2063,12 @@ $('#od').onsubmit=async e=>{e.preventDefault();if(!od)return;const err=t=>{$('#o
     {const sh=Math.round(num($('#odSh').value));const E=ids.map(id=>rows.find(r=>r.id===id)).filter(Boolean);
      for(let j=0;j<E.length;j++){const n=j===0?sh:0;if((+E[j].ship||0)!==n){const x={...E[j]};if(n)x.ship=n;else delete x.ship;await put(x)}}sum+=sh}
     const nd=ndRows(ids.map(id=>rows.find(r=>r.id===id)).filter(Boolean))||L.map(l=>{const x=lineP(l);return x?fN(num(l.q))+(x.m==='tui'?' kg ':' chai ')+x.p.ten:''}).join(', ');
-    let msg;
+    let msg,hx=null;
     if(od.hen){const x=cleanLg({id:old?old.id:'g'+now.toString(36)+Math.random().toString(36).slice(2,6),ngay:$('#odD').value,gio:$('#odTm').value,ten,sdt:$('#odP').value.trim(),diachi:$('#odA').value.trim(),noidung:nd,ghichu:gc,ban:ids,dat:true,xong:false,xongLuc:0,cbg:null,ts:old?old.ts:now});
-      await putLg(x);msg=`${old?'Đã cập nhật đơn':'Đã lên đơn'} ${ten} · ${vnd(sum)} · ${od.paid?'đã trả':'còn nợ'} · giao ${whenStr(x)}`}
+      await putLg(x);hx=x;msg=`${old?'Đã cập nhật đơn':'Đã lên đơn'} ${ten} · ${vnd(sum)} · ${od.paid?'đã trả':'còn nợ'} · giao ${whenStr(x)}`}
     else{if(old)await putLg({...old,ten,ban:ids,noidung:nd,xong:true,xongLuc:old.xongLuc||now});msg=`${old||od.rows?'Đã cập nhật đơn':'Đã ghi đơn'} ${ten} · ${vnd(sum)} · ${od.paid?'đã trả':'còn nợ'}`}
-    od=null;odShow(false);renderLg();toast(msg)}
+    od=null;odShow(false);renderLg();if(!odAuto())toast(msg);
+    if(odAuto()){try{if(hx)hdFromLg(hx);else{const r0=ids.map(id=>rows.find(r=>r.id===id)).find(Boolean);if(r0)hdFromRow(r0)}}catch(er){}}}
   catch(er){err(errMsg(er))}
   $('#odS').disabled=false};
 function lgReset(){lgEdit=null;LGF.forEach(i=>$(i).value='');if(!$('#lgD').value)$('#lgD').value=tdy();$('#lgE').textContent='';$('#lgH').textContent='Hẹn giao (chưa ghi đơn)';$('#lgS').textContent='Lưu lịch giao';$('#lgX').hidden=false;$('#lgX').textContent='Huỷ';lgChips()}
@@ -2539,6 +2541,9 @@ function tvRender(){if(!TV)return;let c=$('#tvCard');
 if(TV){try{TV.on(()=>tvPull())}catch(e){}document.addEventListener('visibilitychange',()=>{if(!document.hidden){tvStat();tvScan(false)}});setTimeout(()=>{tvStat();tvScan(false)},1500);setInterval(()=>{if(!document.hidden)tvPull()},60000)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-hd]');if(a){const r=rows.find(y=>y.id===a.dataset.hd);if(r)hdFromRow(r);return}
   const b=e.target.closest('[data-lghd]');if(b){const x=lich.find(y=>y.id===b.dataset.lghd);if(x)hdFromLg(x)}});
+const LAH='caphe-od-hd',odAuto=()=>{try{return localStorage.getItem(LAH)!=='0'}catch(e){return true}};
+$('#odAh').checked=odAuto();$('#odHd').hidden=odAuto();
+$('#odAh').onchange=()=>{try{localStorage.setItem(LAH,$('#odAh').checked?'1':'0')}catch(e){}$('#odHd').hidden=$('#odAh').checked};
 $('#odHd').onclick=()=>{if(!od)return;const L=od.lines.filter(l=>l.fix||num(l.q)>0);if(!L.length){$('#odE').textContent='Chọn ít nhất 1 món';return}
   const ten=$('#odN').value.trim()||'Khách lẻ',old=od.edit&&lich.find(x=>x.id===od.edit),oldR=old?lgRows(old):(od.rows||[]);
   const R=L.flatMap((l,i)=>l.fix?[l.fix]:mkRow(l,{id:'h'+i,ngay:tdy(),ten,ghichu:'',daThu:od.paid,ts:i,o:l.rid&&oldR.find(r=>r.id===l.rid)}));

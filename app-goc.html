@@ -1526,9 +1526,9 @@ $('#yrX').onclick=async()=>{
   catch(e){if(e.code==='declined')return;toast(e.code==='rate_limited'?'Đang có hộp thoại tải về, thử lại sau':'Không tải được file Excel')}
 };
 
-let cR='m',cDay='',cQ='';
-function custRows(){const T=tdy();if(cR==='m')return inMonth();if(cR==='d')return rows.filter(r=>r.ngay===cDay);if(cR==='0')return rows.filter(r=>r.ngay===T);if(cR==='1'){const y=addD(T,-1);return rows.filter(r=>r.ngay===y)}const f=addD(T,-6);return rows.filter(r=>r.ngay>=f&&r.ngay<=T)}
-function custLabel(){const T=tdy();return cR==='m'?mLabel(month).toLowerCase():cR==='0'?`hôm nay (${dmy(T).slice(0,5)})`:cR==='1'?`hôm qua (${dmy(addD(T,-1)).slice(0,5)})`:cR==='7'?`7 ngày qua (${dmy(addD(T,-6)).slice(0,5)} – ${dmy(T).slice(0,5)})`:'ngày '+dmy(cDay)}
+let cR='a',cDay='',cQ='';
+function custRows(){const T=tdy();if(cR==='a')return rows;if(cR==='m')return inMonth();if(cR==='d')return rows.filter(r=>r.ngay===cDay);if(cR==='0')return rows.filter(r=>r.ngay===T);if(cR==='1'){const y=addD(T,-1);return rows.filter(r=>r.ngay===y)}const f=addD(T,-6);return rows.filter(r=>r.ngay>=f&&r.ngay<=T)}
+function custLabel(){const T=tdy();return cR==='a'?'từ trước đến nay':cR==='m'?mLabel(month).toLowerCase():cR==='0'?`hôm nay (${dmy(T).slice(0,5)})`:cR==='1'?`hôm qua (${dmy(addD(T,-1)).slice(0,5)})`:cR==='7'?`7 ngày qua (${dmy(addD(T,-6)).slice(0,5)} – ${dmy(T).slice(0,5)})`:'ngày '+dmy(cDay)}
 const WDL=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
 function dayHead(d){const T=tdy(),dm=dmy(d).slice(0,5);if(d===T)return'Hôm nay · '+dm;if(d===addD(T,-1))return'Hôm qua · '+dm;const w=new Date(d+'T00:00:00').getDay();return WDL[w]+' · '+dm}
 let kF='',cOpen=false;
@@ -1562,7 +1562,7 @@ function renderCust(){
   $('#kBk').innerHTML=BK.filter(([k])=>bc[k]||kF===k).map(([k,l])=>`<button type="button" class="kc ${k}" data-kf="${k}" aria-pressed="${kF===k}"><i></i>${l}<b>${bc[k]}</b></button>`).join('')||'<span class="note">Chưa có khách</span>';
   const ivs=P.filter(c=>c.iv&&!c.lost).map(c=>c.iv);$('#kAvg').textContent='';
   const open=!!(kF||cOpen||q||cR!=='m'||selCust);
-  $('#kTag').innerHTML=`<button type="button" class="kc kall" data-kall aria-pressed="${open&&!kF&&cR==='m'&&!q}">Tất cả khách<b>${P.length}</b></button>`+KTAG.map(([k,l])=>{const n=P.filter(TF[k]).length;return n||kF===k?`<button type="button" class="kc t${k}" data-kf="${k}" aria-pressed="${kF===k}">${l}<b>${n}</b></button>`:''}).join('');
+  $('#kTag').innerHTML=`<button type="button" class="kc kall" data-kall aria-pressed="${!kF&&cR==='a'&&!q}">Tất cả khách<b>${P.length}</b></button>`+KTAG.map(([k,l])=>{const n=P.filter(TF[k]).length;return n||kF===k?`<button type="button" class="kc t${k}" data-kf="${k}" aria-pressed="${kF===k}">${l}<b>${n}</b></button>`:''}).join('');
   const pr=!kF&&open;$$('#cRange button').forEach(b=>b.setAttribute('aria-pressed',pr&&cR===b.dataset.r));
   $('#cDayB').classList.toggle('on',pr&&cR==='d');$('#cDayL').textContent=cR==='d'?'Ngày '+dmy(cDay).slice(0,5):'Chọn ngày';if(cR!=='d'&&document.activeElement!==$('#cDay'))$('#cDay').value='';
   let h='';
@@ -1584,8 +1584,8 @@ function renderCust(){
   const f=cs2.reduce((a,c)=>({tien:a.tien+c.tien,no:a.no+c.no}),{tien:0,no:0}),cap=lb.charAt(0).toUpperCase()+lb.slice(1);
   $('#cSum').innerHTML=cs2.length?`${esc(cap)}: <b>${cs2.length}</b> khách · <b>${esc(vnd(f.tien))}</b>${f.no?` · nợ <b class="minus">${esc(vnd(f.no))}</b>`:''}`:'';
   if(selCust&&!cs2.some(c=>c.ten===selCust))selCust='';
-  let cur='';const one=cR!=='m'&&cR!=='7';
-  for(const c of cs2){if(!one&&c.last!==cur){cur=c.last;h+=`<h3 class="cgh">${esc(dayHead(cur))}</h3>`}
+  let cur='';const one=cR!=='m'&&cR!=='7'&&cR!=='a'&&!mt,byM=cR==='a'||mt;
+  for(const c of cs2){const g=byM?c.last.slice(0,7):c.last;if(!one&&g!==cur){cur=g;h+=`<h3 class="cgh">${esc(byM?'Mua lần cuối '+mLabel(g).toLowerCase():dayHead(cur))}</h3>`}
     const p=ckey(c.ten)==='khach le'?null:PM.get(ckey(c.ten)),on=c.ten===selCust;
     h+=custRow(c.ten,p,c,on,on?R.filter(r=>r.type==='ban'&&cname(r)===c.ten):[])}
   $('#cust').innerHTML=cs2.length?h:`<p class="empty">${q&&all.length?`Không tìm thấy khách khớp “${esc(q)}”. Thử gõ ít chữ hơn, VD chỉ tên hoặc 4 số cuối SĐT.`:`Không có khách mua trong ${esc(lb)}.`}</p>`;
@@ -2833,7 +2833,7 @@ $('#p-khach-hang').addEventListener('click',async e=>{
 });
 $('#csP').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(csOpen&&csP===b.dataset.p)csOpen=false;else{csP=b.dataset.p;csOpen=true}renderCS()};
 $('#p-khach-hang').addEventListener('click',async e=>{
-  const ka=e.target.closest('[data-kall]');if(ka){const on=ka.getAttribute('aria-pressed')==='true';cOpen=!on;kF='';cR='m';cDay='';$('#cDay').value='';cQ='';$('#cQ').value='';selCust='';renderCust();if(cOpen)$('#cSum').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  const ka=e.target.closest('[data-kall]');if(ka){const on=ka.getAttribute('aria-pressed')==='true';cOpen=!on;kF='';cR=on?'m':'a';cDay='';$('#cDay').value='';cQ='';$('#cQ').value='';selCust='';renderCust();if(cOpen)$('#cSum').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   const kf=e.target.closest('[data-kf]');if(kf){kF=kF===kf.dataset.kf?'':kf.dataset.kf;cOpen=false;selCust='';renderCust();if(!kF)return;$('#cSum').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   const c=e.target.closest('[data-csc]');
   if(c){const k=c.dataset.csc,old=cs,m={...cs.k},p=profiles().find(x=>x.k===k),was=m[k]&&dd(ymd(new Date(m[k].t)),tdy())<=7;

@@ -696,6 +696,7 @@ form.pqr{grid-template-columns:1fr;background:var(--sel);border-radius:14px;padd
 .knr small{display:block;font-size:13px;color:var(--mute);line-height:1.35}.knr .r{text-align:right;white-space:nowrap}.knr .r b{font-size:15px}.knr .het{color:#c0392b;font-weight:700}
 .kns{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.kns summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:6px 0}.kns .g2f{margin-top:8px}.kns label{font-size:13px}.kr .knt{color:#c0392b}
 #ivM:not([hidden])~.toast{z-index:85}.ivw{display:grid;gap:6px}.tvc{margin-bottom:14px}
+.odsug{display:grid;gap:4px;margin:6px 0 2px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);box-shadow:0 6px 18px rgba(0,0,0,.08)}.odsug button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;font:inherit;cursor:pointer;color:inherit}.odsug button:active,.odsug button:hover{background:rgba(0,0,0,.05)}.odsug b{font-size:16px}.odsug small{font-size:13px;opacity:.7}
 .ivapps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}.iva{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:0;border-radius:999px;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 .iva b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;font-size:15px}.iza{background:#0068ff}.iza b{color:#0068ff}.ims{background:linear-gradient(135deg,#0099ff,#a033ff 60%,#ff5280)}.ims b{color:#a033ff}.tvbt{display:flex;gap:8px;margin:6px 0}.tvbt .sm{flex:1;justify-content:center}.tvlog ul{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}.tvlog li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;overflow-wrap:anywhere}.tvlog li.ok{border-color:#3d8b5a}.tvlog small{color:var(--muted,#8a7a6a)}.tvo .sm{white-space:normal;text-align:left;max-width:100%}.tvseg{display:flex;width:100%;margin:6px 0 10px}.tvseg button{flex:1;min-height:42px;border:0;background:none;border-radius:999px;font:inherit;font-weight:600;font-size:14px;color:inherit;padding:0 6px;cursor:pointer}.tvseg button.on{background:var(--ink);color:var(--bg)}.tvseg b{display:inline-block;min-width:20px;padding:0 5px;border-radius:999px;background:rgba(0,0,0,.08);font-size:12px;margin-left:3px}.tvseg button.on b{background:rgba(255,255,255,.2)}.tvseg b.tvbn{background:#c0392b;color:#fff}.tvc.tvx{padding-top:10px;padding-bottom:10px}.tvc.tvx .qh{margin-bottom:0}.tvtg{flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:40px}.tvtg h2{margin:0;flex:1;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.tvar{font-size:18px;color:var(--muted,#8a7a6a)}.tvsum{margin:4px 0 0}.tvc h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tvl{list-style:none;margin:8px 0 0;padding:0}.tvl li{padding:10px 0;border-top:1px solid var(--line,#e6d8c8)}.tvl li.cho{background:#fff6e6;margin:0 -10px;padding:10px}.tvh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tvh b{color:#2e7d4f;font-size:17px}.tvh small{color:#8a7a6c}.tvn{margin:2px 0 4px;word-break:break-word}.tvr{font-size:14px}.tvo{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tvo .sm{min-height:38px;text-align:start}.tvoff{color:#9a2a1c}.ivsh input{max-width:170px}.odsh{display:block;margin:8px 0 4px}.odsh input{max-width:200px}.ivpay{min-height:40px;font-size:15px;padding-inline:14px;border-color:#2e7d4f;color:#2e7d4f;font-weight:700;justify-self:start}.ivno{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#9a2a1c;cursor:pointer}.ivno input{width:20px;height:20px;accent-color:#9a2a1c;flex:none;margin:0}
 .hdm{position:fixed;inset:0;z-index:80;background:rgba(20,10,6,.72);display:grid;place-items:center;padding:12px}.hdm[hidden]{display:none}
@@ -838,7 +839,8 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
     <p class="sum" id="sumSold"></p><div id="lBan"></div></div></section>
   <form id="od" class="card odf" novalidate hidden>
     <h3 id="odH">Lên đơn mới</h3>
-    <div class="g2f"><label>Khách hàng<input id="odN" list="lgNames" autocomplete="off" placeholder="VD: a Dũng tạp hoá"></label><label>SĐT<input id="odP" type="tel" inputmode="tel" autocomplete="off" placeholder="Tuỳ chọn"></label></div>
+    <div class="g2f"><label>Khách hàng<input id="odN" autocomplete="off" placeholder="Gõ tên hoặc SĐT để tìm khách"></label><label>SĐT<input id="odP" type="tel" inputmode="tel" autocomplete="off" placeholder="Tuỳ chọn"></label></div>
+    <div class="odsug" id="odSug" hidden></div>
     <div class="odh"><span class="lb">Chọn món</span><button type="button" class="qm ql" aria-expanded="false" aria-controls="wOd" aria-label="Giải thích">?</button></div>
     <div class="why whyl" id="wOd" hidden>Bấm Cà phê túi, Cà phê chai hoặc Cacao để mở danh sách món, bấm lại để đóng. Nhập số kg hoặc số chai ở ô bên cạnh món, hoặc bấm − / +. Combo nằm trong Cà phê chai.</div>
     <div class="odtb" id="odTb" role="group" aria-label="Nhóm món"></div>
@@ -1591,7 +1593,7 @@ function renderCust(){
   if(!open){$('#cH').textContent='Khách hàng';const A=customers(custRows()),f0=A.reduce((a,c)=>({tien:a.tien+c.tien,no:a.no+c.no}),{tien:0,no:0}),lb0=custLabel();
     $('#cSum').innerHTML=A.length?`${esc(lb0.charAt(0).toUpperCase()+lb0.slice(1))}: <b>${A.length}</b> khách · <b>${esc(vnd(f0.tien))}</b>${f0.no?` · nợ <b class="minus">${esc(vnd(f0.no))}</b>`:''}`:'';
     $('#cust').innerHTML='';return}
-  const R=custRows(),all=customers(R),cs2=(mt?all.filter(c=>hit(c.ten)):all).sort((a,b)=>a.last<b.last?1:a.last>b.last?-1:b.lts-a.lts),lb=custLabel();
+  const R=mt?rows:custRows(),all=customers(R),cs2=(mt?all.filter(c=>hit(c.ten)):all).sort((a,b)=>a.last<b.last?1:a.last>b.last?-1:b.lts-a.lts),lb=mt?'mọi lúc':custLabel();
   $('#cH').textContent='Khách hàng '+lb;
   const f=cs2.reduce((a,c)=>({tien:a.tien+c.tien,no:a.no+c.no}),{tien:0,no:0}),cap=lb.charAt(0).toUpperCase()+lb.slice(1);
   $('#cSum').innerHTML=cs2.length?`${esc(cap)}: <b>${cs2.length}</b> khách · <b>${esc(vnd(f.tien))}</b>${f.no?` · nợ <b class="minus">${esc(vnd(f.no))}</b>`:''}`:'';
@@ -1600,7 +1602,7 @@ function renderCust(){
   for(const c of cs2){if(!one&&c.last!==cur){cur=c.last;h+=`<h3 class="cgh">${esc(dayHead(cur))}</h3>`}
     const p=ckey(c.ten)==='khach le'?null:PM.get(ckey(c.ten)),on=c.ten===selCust;
     h+=custRow(c.ten,p,c,on,on?R.filter(r=>r.type==='ban'&&cname(r)===c.ten):[])}
-  $('#cust').innerHTML=cs2.length?h:`<p class="empty">${q&&all.length?`Không tìm thấy khách khớp “${esc(q)}” trong ${esc(lb)}. Thử bỏ bớt chữ hoặc chọn Cả tháng.`:`Không có khách mua trong ${esc(lb)}.`}</p>`;
+  $('#cust').innerHTML=cs2.length?h:`<p class="empty">${q&&all.length?`Không tìm thấy khách khớp “${esc(q)}”. Thử gõ ít chữ hơn, VD chỉ tên hoặc 4 số cuối SĐT.`:`Không có khách mua trong ${esc(lb)}.`}</p>`;
 }
 $('#ovt').onclick=e=>{const b=e.target.closest('[data-ov]');if(!b)return;$('.ovg').dataset.show=b.dataset.ov;$$('#ovt button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('#cRange').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(b.getAttribute('aria-pressed')==='true'){cR='m';cOpen=false;kF='';cDay='';$('#cDay').value='';selCust='';renderCust();return}cR=b.dataset.r;cOpen=true;kF='';cDay='';$('#cDay').value='';selCust='';renderCust()};
@@ -1864,7 +1866,7 @@ function foldRender(F){
   $(F.h).setAttribute('aria-expanded',F.open);$(F.b).hidden=!F.open;$(F.sec).classList.toggle('on',F.open);if(!F.open)return;
   $(F.p+' .fpm').textContent=mLabel(month).replace(/\/\d+$/,'');$(F.p+' .fpy').textContent='Năm '+month.slice(0,4);
   $$(F.p+' [data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===F.per));
-  const[a,b,lab]=fdRange(F),all=sorted(rows.filter(r=>r.type===F.type&&r.ngay>=a&&r.ngay<=b)),q=(qs[F.k]||'').trim(),L=q?(F.html?(()=>{const dk=donKeyer(),K=new Set(fq(all,F.k).map(dk));return all.filter(r=>K.has(dk(r)))})():fq(all,F.k)):all,LH=F.html||listHTML,sum=L.reduce((s,r)=>s+(+r.tien||0),0),no=F.debt?L.filter(r=>!r.daThu).reduce((s,r)=>s+(+r.tien||0),0):0;
+  const q0=(qs[F.k]||'').trim(),[a,b,lab]=q0?['0000-01-01','9999-12-31','Mọi lúc']:fdRange(F),all=sorted(rows.filter(r=>r.type===F.type&&r.ngay>=a&&r.ngay<=b)),q=q0,L=q?(F.html?(()=>{const dk=donKeyer(),K=new Set(fq(all,F.k).map(dk));return all.filter(r=>K.has(dk(r)))})():fq(all,F.k)):all,LH=F.html||listHTML,sum=L.reduce((s,r)=>s+(+r.tien||0),0),no=F.debt?L.filter(r=>!r.daThu).reduce((s,r)=>s+(+r.tien||0),0):0;
   const line=`${esc(F.meta(L))} · <b>${esc(vnd(sum))}</b>`+(no?` · còn nợ <b>${esc(vnd(no))}</b>`:'');
   $(F.sum).innerHTML=q?(L.length?'Tìm thấy '+line:F.nf):(L.length?`${esc(lab)}: `+line:`${esc(lab)}: ${F.none}.`);
   if(q||!L.length){$(F.list).innerHTML=L.length?LH(L,{...F.lo,key:F.k+'q'}):'';return}
@@ -2035,6 +2037,18 @@ function odEditRow(r){const x=fgLinked(r.id);if(x&&odCan(x))return odOpen(x);odO
 $('#lgNew').onclick=()=>newOrder();
 $('#odX').onclick=()=>{od=null;odShow(false)};
 $('#odN').addEventListener('change',odFill);
+function odKhach(){const m=new Map(),up=(ten,o)=>{ten=String(ten||'').trim();if(!ten||ckey(ten)==='khach le')return;const k=ckey(ten),c=m.get(k)||{ten,sdt:'',diachi:'',t:0,n:0};c.n++;
+    if((o.t||0)>=c.t){c.t=o.t||0;c.ten=ten}if(o.sdt&&(o.t||0)>=(c.ts||-1)){c.sdt=o.sdt;c.ts=o.t||0}if(o.diachi&&(o.t||0)>=(c.ta||-1)){c.diachi=o.diachi;c.ta=o.t||0}m.set(k,c)};
+  for(const r of rows)if(r.type==='ban')up(cname(r),{t:r.ts||Date.parse(r.ngay)||0});
+  for(const x of lich)up(x.ten,{t:x.ts||Date.parse(x.ngay)||0,sdt:x.sdt,diachi:x.diachi});return[...m.values()]}
+function odSugShow(){const B=$('#odSug'),q=$('#odN').value.trim(),mt=smartQ(q);if(!mt||document.activeElement!==$('#odN')){B.hidden=true;return}
+  const L=odKhach().filter(c=>mt(c.ten+' '+c.sdt+' '+String(c.sdt||'').replace(/\D/g,'')+' '+c.diachi)).sort((a,b)=>(ckey(b.ten)===ckey(q))-(ckey(a.ten)===ckey(q))||b.t-a.t).slice(0,6);
+  if(!L.length||(L.length===1&&L[0].ten===q)){B.hidden=true;return}
+  B.innerHTML=L.map(c=>`<button type="button" data-osg="${esc(c.ten)}" data-sdt="${esc(c.sdt||'')}" data-dc="${esc(c.diachi||'')}"><b>${esc(c.ten)}</b><small>${esc([c.sdt,c.diachi].filter(Boolean).join(' · ')||c.n+' lần mua')}</small></button>`).join('');B.hidden=false}
+$('#odN').addEventListener('input',odSugShow);$('#odN').addEventListener('focus',odSugShow);
+$('#odN').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('#odN'))$('#odSug').hidden=true},250));
+$('#odSug').addEventListener('pointerdown',e=>e.preventDefault());
+$('#odSug').onclick=e=>{const b=e.target.closest('[data-osg]');if(!b)return;$('#odN').value=b.dataset.osg;if(b.dataset.sdt)$('#odP').value=b.dataset.sdt;if(b.dataset.dc)$('#odA').value=b.dataset.dc;$('#odSug').hidden=true;odFill()};
 $('#odTb').onclick=e=>{const b=e.target.closest('[data-otb]');if(!b||!od)return;od.tab=od.tab===b.dataset.otb?'':b.dataset.otb;odPicks();if(od.tab){const t=$('#odTb').getBoundingClientRect().top;if(t<0||t>innerHeight*0.5){$('#odTb').scrollIntoView({block:'start',behavior:'auto'});odQuiet=Date.now()}}};
 function odRow(row){const k=row.dataset.opr,ln=od.lines.find(x=>x.k===k),on=odOn(ln);row.classList.toggle('on',on);row.querySelector('.ops').textContent=on?'= '+vnd(odLT(ln)):'';odTabs();odLines()}
 let odDown=null,odQuiet=0;
